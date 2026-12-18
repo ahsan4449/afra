@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AFRA — Afghan Female Remote Academy</title>
+<meta name="description" content="AFRA is a free, safe, online academy connecting Afghan girls with volunteer tutors worldwide for one-to-one and small-group lessons in mathematics, English, and coding and web development basics." />
+<meta name="theme-color" content="#0F4C5C" />
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var theme = localStorage.getItem('afra-theme');
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+      var lang = localStorage.getItem('afra-lang') || 'en';
+      if (lang !== 'en' && lang !== 'fa' && lang !== 'ps') { lang = 'en'; }
+      root.setAttribute('data-lang', lang);
+      if (lang !== 'en') {
+        root.setAttribute('lang', lang);
+        root.setAttribute('dir', 'rtl');
+      }
+    } catch (e) {
+      root.setAttribute('data-theme', 'light');
+      root.setAttribute('data-lang', 'en');
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230F4C5C'/%3E%3Ccircle cx='24' cy='24' r='16.5' fill='none' stroke='%23FAF9F6' stroke-width='1.8'/%3E%3Cpath d='M11 34.5 24 11l13 23.5' fill='none' stroke='%23FAF9F6' stroke-width='7.4'/%3E%3Cpath d='M11 34.5 24 11l13 23.5' fill='none' stroke='%238DB33F' stroke-width='4.6'/%3E%3C/svg%3E" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          teal: { DEFAULT: '#0F4C5C', deep: '#0A3541', soft: '#E4EDEF' },
+          gold: { DEFAULT: '#E39E21', soft: '#FBF1DC', deep: '#B87B12' },
+          cream: '#FAF9F6',
+          ink: '#1E293B',
+          muted: '#57686F'
+        },
+        fontFamily: {
+          display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif']
+        },
+        boxShadow: {
+          card: '0 1px 2px rgba(15,76,92,.06), 0 14px 34px -22px rgba(15,76,92,.45)',
+          lift: '0 2px 6px rgba(15,76,92,.08), 0 26px 50px -26px rgba(15,76,92,.45)'
+        }
+      }
+    }
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 5.75rem; }
+  body { background: #FAF9F6; color: #1E293B; font-family: Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #E39E21; color: #1E293B; }
+  :focus-visible { outline: 3px solid #E39E21; outline-offset: 3px; border-radius: 6px; }
+  .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; border-radius: .75rem; background: #0F4C5C; color: #FAF9F6; padding: .75rem 1.25rem; font-weight: 600; transition: top .18s ease; }
+  .skip-link:focus { top: 1rem; }
+  .afra-dots { background-image: radial-gradient(rgba(15,76,92,.18) 1px, transparent 1px); background-size: 20px 20px; }
+  .afra-mark { background-image: linear-gradient(transparent 64%, rgba(227,158,33,.45) 64%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .afra-rule { background: linear-gradient(90deg, #E39E21 0%, #E39E21 42%, rgba(227,158,33,0) 100%); height: 3px; width: 4.5rem; border-radius: 999px; }
+  .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.4,0,.2,1); }
+  .faq-panel[data-open="true"] { grid-template-rows: 1fr; }
+  .faq-panel > div { overflow: hidden; }
+  .faq-chevron { transition: transform .3s ease; }
+  [aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
+  .how-pill { transition: transform .28s cubic-bezier(.4,0,.2,1), background-color .2s ease, color .2s ease; }
+  .course-card { transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease; }
+  .course-card:hover { transform: translateY(-3px); }
+  .course-card[hidden] { display: none; }
+  .select-field { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230F4C5C' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.8rem center; background-size: 1.05rem 1.05rem; }
+  .form-field[aria-invalid="true"] { border-color: #B42318; background: #FEF3F2; }
+  .field-error { display: none; }
+  .field-error[data-show="true"] { display: flex; }
+  .tab-btn[aria-selected="true"] { background: #0F4C5C; color: #FAF9F6; box-shadow: 0 10px 24px -14px rgba(15,76,92,.8); }
+  .tab-btn[aria-selected="false"]:hover { background: rgba(15,76,92,.06); color: #0F4C5C; }
+  .reveal { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .faq-panel, .how-pill, .course-card, .skip-link { transition: none; }
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+
+  /* ---------- Logo mark ---------- */
+  .logo-mark { color: #1E293B; }
+  .logo-word { color: #1E293B; }
+  html[data-theme="dark"] .logo-mark { color: #FAF9F6; }
+  html[data-theme="dark"] .logo-word { color: #FAF9F6; }
+  .logo-mark--footer, .logo-word--footer { color: #FAF9F6; }
+
+  /* ---------- Language switcher and theme toggle ---------- */
+  .lang-btn { border-radius: .5rem; padding: .3rem .55rem; font-size: .75rem; font-weight: 600; line-height: 1; color: #0F4C5C; transition: background-color .15s ease, color .15s ease; }
+  .lang-btn:hover { background: rgba(15,76,92,.08); }
+  .lang-btn[aria-pressed="true"] { background: #0F4C5C; color: #FAF9F6; }
+  .lang-btn[aria-pressed="true"]:hover { background: #0A3541; }
+  @media (max-width: 479px) { #site-header .logo-sub { display: none; } }
+  .lang-item { display: flex; width: 100%; align-items: center; border-radius: .5rem; padding: .5rem .65rem; font-size: .8125rem; font-weight: 600; color: #0F4C5C; text-align: start; }
+  .lang-item:hover { background: rgba(15,76,92,.08); }
+  .lang-item[aria-pressed="true"] { background: #0F4C5C; color: #FAF9F6; }
+  html[data-theme="dark"] .lang-item { color: #8FD3E0; }
+  html[data-theme="dark"] .lang-item[aria-pressed="true"] { background: #1A6B7E; color: #FAF9F6; }
+  html[dir="rtl"] #lang-compact-menu { right: auto; left: 0; }
+  .theme-btn[aria-pressed="true"] .theme-icon-dark { display: none; }
+  .theme-btn[aria-pressed="false"] .theme-icon-light { display: none; }
+
+  /* ---------- Right-to-left (Dari, Pashto) ---------- */
+  html[dir="rtl"] body { font-family: Vazirmatn, "Noto Naskh Arabic", Inter, system-ui, sans-serif; }
+  html[dir="rtl"] .font-display { font-family: Vazirmatn, "Noto Naskh Arabic", "Plus Jakarta Sans", system-ui, sans-serif; }
+  html[dir="rtl"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[dir="rtl"] .text-left { text-align: right; }
+  html[dir="rtl"] .skip-link { left: auto; right: 1rem; }
+  html[dir="rtl"] .select-field { padding-right: .875rem; padding-left: 2.5rem; background-position: left .8rem center; }
+  html[dir="rtl"] .faq-answer { padding-right: 0; padding-left: 2rem; }
+  html[dir="rtl"] .dir-icon { transform: scaleX(-1); }
+  html[dir="rtl"] .afra-rule { background: linear-gradient(270deg, #E39E21 0%, #E39E21 42%, rgba(227,158,33,0) 100%); }
+  html[dir="rtl"] .afra-mark { background-image: linear-gradient(transparent 64%, rgba(227,158,33,.45) 64%); }
+
+  /* ---------- Dark mode ---------- */
+  html[data-theme="dark"] { color-scheme: dark; }
+  html[data-theme="dark"] body { background: #0B1E25; color: #E8F1F3; }
+  html[data-theme="dark"] .bg-cream { background-color: #0B1E25; }
+  html[data-theme="dark"] .bg-cream\/90 { background-color: rgba(11,30,37,.92); }
+  html[data-theme="dark"] .bg-cream\/10 { background-color: rgba(255,255,255,.10); }
+  html[data-theme="dark"] .bg-cream\/\[0\.07\] { background-color: rgba(255,255,255,.07); }
+  html[data-theme="dark"] .bg-white { background-color: #112A33; }
+  html[data-theme="dark"] .bg-white\/60 { background-color: rgba(17,42,51,.6); }
+  html[data-theme="dark"] .bg-white\/70 { background-color: rgba(255,255,255,.07); }
+  html[data-theme="dark"] .bg-white\/80 { background-color: rgba(255,255,255,.07); }
+  html[data-theme="dark"] .bg-teal { background-color: #1A6B7E; }
+  html[data-theme="dark"] #how { background-color: #0A2831; }
+  html[data-theme="dark"] .bg-teal-deep { background-color: #071C22; }
+  html[data-theme="dark"] .hover\:bg-teal-deep:hover { background-color: #20808F; }
+  html[data-theme="dark"] .bg-teal\/5 { background-color: rgba(255,255,255,.05); }
+  html[data-theme="dark"] .bg-teal\/10 { background-color: rgba(255,255,255,.08); }
+  html[data-theme="dark"] .bg-ink { background-color: #2B3B4D; }
+  html[data-theme="dark"] .bg-ink\/5 { background-color: rgba(255,255,255,.08); }
+  html[data-theme="dark"] .bg-gold-soft { background-color: #3A2C10; }
+  html[data-theme="dark"] .border-teal { border-color: rgba(255,255,255,.45); }
+  html[data-theme="dark"] .border-teal\/10 { border-color: rgba(255,255,255,.10); }
+  html[data-theme="dark"] .border-teal\/15 { border-color: rgba(255,255,255,.16); }
+  html[data-theme="dark"] .border-teal\/20 { border-color: rgba(255,255,255,.20); }
+  html[data-theme="dark"] .border-teal\/25 { border-color: rgba(255,255,255,.24); }
+  html[data-theme="dark"] .border-cream\/15 { border-color: rgba(255,255,255,.16); }
+  html[data-theme="dark"] .border-gold\/40 { border-color: rgba(227,158,33,.5); }
+  html[data-theme="dark"] .divide-teal\/5 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255,255,255,.10); }
+  html[data-theme="dark"] .text-ink { color: #E8F1F3; }
+  html[data-theme="dark"] .text-ink\/80 { color: rgba(232,241,243,.82); }
+  html[data-theme="dark"] .text-ink\/85 { color: rgba(232,241,243,.86); }
+  html[data-theme="dark"] .text-muted { color: #A9BEC6; }
+  html[data-theme="dark"] .text-teal { color: #8FD3E0; }
+  html[data-theme="dark"] .text-gold-deep { color: #F2BC63; }
+  html[data-theme="dark"] .text-\[\#B42318\] { color: #FF9B90; }
+  html[data-theme="dark"] .ring-ink\/15 { --tw-ring-color: rgba(255,255,255,.18); }
+  html[data-theme="dark"] .placeholder\:text-muted\/60::placeholder { color: rgba(169,190,198,.55); }
+  html[data-theme="dark"] .shadow-card { box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 34px -24px rgba(0,0,0,.8); }
+  html[data-theme="dark"] .shadow-lift { box-shadow: 0 2px 8px rgba(0,0,0,.45), 0 28px 50px -26px rgba(0,0,0,.85); }
+  html[data-theme="dark"] .lang-btn { color: #8FD3E0; }
+  html[data-theme="dark"] .lang-btn[aria-pressed="true"] { background: #1A6B7E; color: #FAF9F6; }
+  html[data-theme="dark"] .select-field { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238FD3E0' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E"); }
+  html[data-theme="dark"] .form-field[aria-invalid="true"] { border-color: #FF9B90; background: #3A1D1B; }
+  html[data-theme="dark"] ::selection { background: #E39E21; color: #1E293B; }
+</style>
+</head>
+<body class="font-body">
+<a data-i18n="skip-to-content" href="#main" class="skip-link">Skip to content</a>
+
+<header id="site-header" class="sticky top-0 z-50 border-b border-teal/10 bg-cream/90 backdrop-blur-md transition-shadow">
+  <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <a data-i18n-aria-label="aria-afra-afghan-female-remote-academy-back-to" href="#top" class="group flex shrink-0 items-center gap-2.5 rounded-lg" aria-label="AFRA — Afghan Female Remote Academy, back to top">
+      <span class="logo-mark shrink-0 transition group-hover:opacity-85">
+        <svg viewBox="0 0 48 48" class="h-11 w-11" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <path d="M8 37.8 24 12.2l16 25.6" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linejoin="miter" stroke-linecap="butt" />
+          <path d="M8 37.8 24 12.2l16 25.6" fill="none" stroke="#8DB33F" stroke-width="5.8" stroke-linejoin="miter" stroke-linecap="butt" />
+        </svg>
+      </span>
+      <span class="leading-none">
+        <span class="logo-word block font-display text-lg font-extrabold tracking-tight">AFRA</span>
+        <span data-i18n="afghan-female-remote-academy" class="logo-sub mt-1 block whitespace-nowrap text-[0.5625rem] font-semibold uppercase leading-tight tracking-[0.1em] text-muted sm:text-[0.625rem] sm:tracking-[0.1em]">Afghan Female Remote Academy</span>
+      </span>
+    </a>
+
+    <nav data-i18n-aria-label="aria-primary" class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+      <a data-i18n="mission" href="#mission" class="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-ink/80 transition hover:bg-teal/5 hover:text-teal">Mission</a>
+      <a data-i18n="subjects" href="#subjects" class="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-ink/80 transition hover:bg-teal/5 hover:text-teal">Subjects</a>
+      <a data-i18n="how-it-works" href="#how" class="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-ink/80 transition hover:bg-teal/5 hover:text-teal">How It Works</a>
+      <a data-i18n="founders" href="#founders" class="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-ink/80 transition hover:bg-teal/5 hover:text-teal">Founders</a>
+      <a data-i18n="join-us" href="#join" class="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-ink/80 transition hover:bg-teal/5 hover:text-teal">Join Us</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="relative sm:hidden">
+        <button type="button" id="lang-compact" class="inline-flex h-11 items-center gap-1.5 rounded-xl border border-teal/15 px-2.5 text-teal transition hover:bg-teal/5" aria-haspopup="true" aria-expanded="false" aria-controls="lang-compact-menu" aria-label="Language">
+          <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.2 2.3 3.3 5 3.3 8s-1.1 5.7-3.3 8c-2.2-2.3-3.3-5-3.3-8S9.8 6.3 12 4Z" /></svg>
+          <span id="lang-compact-label" class="text-[0.75rem] font-semibold leading-none">EN</span>
+        </button>
+        <div id="lang-compact-menu" class="absolute right-0 z-50 mt-1 hidden w-36 rounded-xl border border-teal/15 bg-white p-1 shadow-lift">
+          <button type="button" data-lang-btn="en" class="lang-item" aria-pressed="true" lang="en">English</button>
+          <button type="button" data-lang-btn="fa" class="lang-item" aria-pressed="false" lang="fa">دری</button>
+          <button type="button" data-lang-btn="ps" class="lang-item" aria-pressed="false" lang="ps">پښتو</button>
+        </div>
+      </div>
+      <div data-i18n-aria-label="aria-language" class="lang-switch hidden items-center rounded-xl border border-teal/15 bg-white/70 p-0.5 sm:flex" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" class="lang-btn" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang-btn="fa" class="lang-btn" aria-pressed="false" lang="fa">دری</button>
+        <button type="button" data-lang-btn="ps" class="lang-btn" aria-pressed="false" lang="ps">پښتو</button>
+      </div>
+      <button data-i18n-aria-label="aria-switch-to-dark-mode" type="button" data-theme-toggle class="theme-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-teal/15 text-teal transition hover:bg-teal/5" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="theme-icon-dark h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+        <svg viewBox="0 0 24 24" class="theme-icon-light h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" /></svg>
+      </button>
+      <div class="hidden items-center gap-2 xl:flex">
+      <a href="#join" data-join-tab="student" class="hidden whitespace-nowrap items-center gap-1.5 rounded-xl border border-teal/25 px-3.5 py-2 text-sm font-semibold text-teal transition hover:border-teal/50 hover:bg-teal/5 xl:inline-flex">
+        <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.5 13.5 3 3" /></svg>
+        <span data-i18n="find-a-tutor">Find a Tutor</span>
+      </a>
+      <a href="#join" data-join-tab="tutor" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-gold px-3.5 py-2 text-sm font-semibold text-ink shadow-sm transition hover:bg-gold-deep hover:text-cream">
+        <span data-i18n="become-a-tutor">Become a Tutor</span>
+        <svg viewBox="0 0 20 20" class="dir-icon h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4" /></svg>
+      </a>
+      </div>
+    </div>
+
+    <button data-i18n-aria-label="aria-open-menu" id="menu-btn" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-teal/15 text-teal transition hover:bg-teal/5 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg id="menu-icon-open" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <svg id="menu-icon-close" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-teal/10 bg-cream lg:hidden">
+    <nav data-i18n-aria-label="aria-mobile" class="mx-auto max-w-6xl px-4 pb-5 pt-2 sm:px-6" aria-label="Mobile">
+      <div class="mb-3 flex items-center justify-between gap-3 border-b border-teal/10 pb-3">
+        <div data-i18n-aria-label="aria-language" class="lang-switch flex items-center rounded-xl border border-teal/15 bg-white/70 p-0.5" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" class="lang-btn" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang-btn="fa" class="lang-btn" aria-pressed="false" lang="fa">دری</button>
+          <button type="button" data-lang-btn="ps" class="lang-btn" aria-pressed="false" lang="ps">پښتو</button>
+        </div>
+        <button data-i18n-aria-label="aria-switch-to-dark-mode" type="button" data-theme-toggle class="theme-btn inline-flex h-10 w-10 items-center justify-center rounded-xl border border-teal/15 text-teal" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="theme-icon-dark h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+          <svg viewBox="0 0 24 24" class="theme-icon-light h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" /></svg>
+        </button>
+      </div>
+      <ul class="flex flex-col divide-y divide-teal/5">
+        <li><a data-i18n="mission" href="#mission" class="mobile-link block py-3 text-[0.95rem] font-medium text-ink/85">Mission</a></li>
+        <li><a data-i18n="subjects" href="#subjects" class="mobile-link block py-3 text-[0.95rem] font-medium text-ink/85">Subjects</a></li>
+        <li><a data-i18n="how-it-works" href="#how" class="mobile-link block py-3 text-[0.95rem] font-medium text-ink/85">How It Works</a></li>
+        <li><a data-i18n="founders" href="#founders" class="mobile-link block py-3 text-[0.95rem] font-medium text-ink/85">Founders</a></li>
+        <li><a data-i18n="join-us" href="#join" class="mobile-link block py-3 text-[0.95rem] font-medium text-ink/85">Join Us</a></li>
+      </ul>
+      <div class="mt-4 grid gap-2 sm:grid-cols-2">
+        <a data-i18n="find-a-tutor" href="#join" data-join-tab="student" class="mobile-link inline-flex items-center justify-center rounded-xl border border-teal/25 px-4 py-3 text-sm font-semibold text-teal">Find a Tutor</a>
+        <a data-i18n="become-a-tutor" href="#join" data-join-tab="tutor" class="mobile-link inline-flex items-center justify-center rounded-xl bg-gold px-4 py-3 text-sm font-semibold text-ink">Become a Tutor</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section id="top" class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10" style="background-image: radial-gradient(circle at 12% -5%, rgba(227,158,33,.14), transparent 45%), radial-gradient(circle at 88% 6%, rgba(15,76,92,.10), transparent 42%);"></div>
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.04fr_.96fr] lg:gap-14 lg:px-8 lg:pb-24 lg:pt-20">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full border border-teal/15 bg-white/80 px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.13em] text-teal">
+          <span class="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+          <span data-i18n="free-and-middot-online-and-middot-for">Free &middot; Online &middot; For Afghan girls</span>
+        </p>
+        <h1 class="mt-5 font-display text-[2.05rem] font-extrabold leading-[1.08] tracking-tight text-teal sm:text-[2.7rem] lg:text-[3.35rem]">
+          <span data-i18n="empowering-afghan-girls-through">Empowering Afghan girls through</span> <span data-i18n="borderless-education" class="afra-mark">borderless education</span>
+        </h1>
+        <p data-i18n="afra-connects-afghan-girls-directly-with-volunteer" class="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted sm:text-[1.125rem]">
+          AFRA connects Afghan girls directly with volunteer tutors around the world for one-to-one and small-group lessons in mathematics, English, and coding and web development basics. No fees, no travel, and no compromise on safety.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href="#join" data-join-tab="student" class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-3.5 text-[0.9375rem] font-semibold text-cream shadow-card transition hover:bg-teal-deep">
+            <span data-i18n="enroll-as-a-student">Enroll as a Student</span>
+            <svg viewBox="0 0 20 20" class="dir-icon h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4" /></svg>
+          </a>
+          <a href="#join" data-join-tab="tutor" class="inline-flex items-center justify-center gap-2 rounded-xl border border-teal/25 bg-white/70 px-5 py-3.5 text-[0.9375rem] font-semibold text-teal transition hover:border-teal/50 hover:bg-white">
+            <span data-i18n="volunteer-as-a-tutor">Volunteer as a Tutor</span>
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+          </a>
+        </div>
+        <ul class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] font-medium text-muted">
+          <li class="inline-flex items-center gap-1.5">
+            <svg viewBox="0 0 20 20" class="h-4 w-4 text-gold-deep" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+            <span data-i18n="one-to-one-and-small-groups">One-to-one and small groups</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5">
+            <svg viewBox="0 0 20 20" class="h-4 w-4 text-gold-deep" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+            <span data-i18n="audio-only-if-data-is-short">Audio-only if data is short</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5">
+            <svg viewBox="0 0 20 20" class="h-4 w-4 text-gold-deep" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+            <span data-i18n="always-free">Always free</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <div class="mx-auto max-w-md rounded-[1.75rem] border border-teal/10 bg-white p-2.5 shadow-card sm:p-3.5">
+          <svg data-i18n-aria-label="aria-illustration-of-a-globe-an-open-book" viewBox="0 0 480 440" role="img" aria-label="Illustration of a globe, an open book and subject labels for mathematics, English and coding" class="h-auto w-full rounded-[1.25rem]">
+            <defs>
+              <clipPath id="afra-globe-clip"><circle cx="240" cy="196" r="110" /></clipPath>
+              <pattern id="afra-dotgrid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#0F4C5C" opacity=".16" /></pattern>
+            </defs>
+            <rect width="480" height="440" rx="22" fill="#FAF9F6" />
+            <rect width="480" height="440" rx="22" fill="url(#afra-dotgrid)" />
+            <circle cx="240" cy="196" r="150" fill="#0F4C5C" opacity=".05" />
+            <circle cx="240" cy="196" r="110" fill="#E4EDEF" stroke="#0F4C5C" stroke-width="2.5" />
+            <g clip-path="url(#afra-globe-clip)" fill="none" stroke="#0F4C5C" stroke-width="1.6" opacity=".45">
+              <ellipse cx="240" cy="196" rx="42" ry="110" />
+              <ellipse cx="240" cy="196" rx="82" ry="110" />
+              <line x1="240" y1="86" x2="240" y2="306" />
+              <ellipse cx="240" cy="196" rx="110" ry="32" />
+              <ellipse cx="240" cy="196" rx="110" ry="70" />
+            </g>
+            <g>
+              <circle cx="374" cy="84" r="23" fill="#E39E21" />
+              <g stroke="#E39E21" stroke-width="2.6" stroke-linecap="round" opacity=".7">
+                <path d="M374 50v-8M374 126v8M340 84h-8M408 84h8M350 60l-6-6M398 108l6 6M398 60l6-6M350 108l-6 6" />
+              </g>
+            </g>
+            <g fill="#E39E21">
+              <path d="M122 128l3.4 8.2 8.2 3.4-8.2 3.4-3.4 8.2-3.4-8.2-8.2-3.4 8.2-3.4z" opacity=".9" />
+              <path d="M352 236l2.5 6.1 6.1 2.5-6.1 2.5-2.5 6.1-2.5-6.1-6.1-2.5 6.1-2.5z" opacity=".7" />
+            </g>
+            <g>
+              <path d="M240 320c-26-13-60-13-88-4v-38c28-9 62-9 88 4 26-13 60-13 88-4v38c-28-9-62-9-88 4Z" fill="#FAF9F6" stroke="#0F4C5C" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M240 282v38" stroke="#0F4C5C" stroke-width="2" opacity=".5" />
+              <g stroke="#E39E21" stroke-width="2.6" stroke-linecap="round" opacity=".9">
+                <path d="M170 291c18-4 38-4 54 2M170 300c18-4 38-4 54 2" />
+                <path d="M310 291c-18-4-38-4-54 2M310 300c-18-4-38-4-54 2" />
+              </g>
+            </g>
+            <g font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1E293B">
+              <g>
+                <rect x="44" y="292" width="106" height="38" rx="19" fill="#FAF9F6" stroke="#0F4C5C" stroke-opacity=".18" stroke-width="1.5" />
+                <circle cx="66" cy="311" r="4" fill="#E39E21" />
+                <text data-i18n="maths" x="110" y="316" text-anchor="middle">Maths</text>
+              </g>
+              <g>
+                <rect x="336" y="298" width="118" height="38" rx="19" fill="#FAF9F6" stroke="#0F4C5C" stroke-opacity=".18" stroke-width="1.5" />
+                <circle cx="358" cy="317" r="4" fill="#0F4C5C" />
+                <text data-i18n="english" x="404" y="322" text-anchor="middle">English</text>
+              </g>
+              <g>
+                <rect x="52" y="108" width="118" height="38" rx="19" fill="#FAF9F6" stroke="#0F4C5C" stroke-opacity=".18" stroke-width="1.5" />
+                <circle cx="74" cy="127" r="4" fill="#E39E21" />
+                <text data-i18n="coding" x="123" y="132" text-anchor="middle">Coding</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mission" class="border-y border-teal/10 bg-white py-16 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+        <div>
+          <p data-i18n="our-mission" class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">Our mission</p>
+          <h2 data-i18n="a-classroom-that-travels-to-the-student" class="mt-3 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-teal sm:text-[2.15rem]">A classroom that travels to the student</h2>
+          <div class="afra-rule mt-5"></div>
+          <div class="mt-6 space-y-4 text-[1rem] leading-relaxed text-muted">
+            <p data-i18n="secondary-school-has-been-closed-to-most">Secondary school has been closed to most Afghan girls since 2021, and university doors shut behind them a year later. A generation is being asked to stop learning at the age when curiosity is at its sharpest.</p>
+            <p data-i18n="afra-answers-that-with-something-small-and">AFRA answers that with something small and stubborn: a live lesson. A volunteer tutor somewhere in the world meets a student in Afghanistan over a video call, an audio call, or a chat thread, and teaches the subject she wants to learn, at the level she is actually at.</p>
+            <p data-i18n="there-is-no-campus-to-reach-no">There is no campus to reach, no transport to arrange and no paperwork to produce. If a student has a phone, a shared laptop or a borrowed connection for an hour a week, she has a classroom.</p>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:gap-5">
+          <article class="rounded-2xl border border-teal/10 bg-cream p-6 shadow-card transition hover:shadow-lift">
+            <div class="flex items-start gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal/10 text-teal">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9.5" width="16" height="10.5" rx="2" /><path d="M4 13.5h16M12 9.5v10.5" /><path d="M12 9.5C10 9.5 8.4 8.4 8.4 6.8S9.4 4.6 10.9 5.6c1.2.8 1.1 3.9 1.1 3.9Zm0 0c2 0 3.6-1.1 3.6-2.7s-1-2.2-2.5-1.2c-1.2.8-1.1 3.9-1.1 3.9Z" /></svg>
+              </span>
+              <div>
+                <h3 data-i18n="100-free-and-amp-accessible" class="font-display text-[1.0625rem] font-bold text-teal">100% Free &amp; Accessible</h3>
+                <p data-i18n="every-lesson-tutor-and-learning-material-at" class="mt-2 text-[0.9375rem] leading-relaxed text-muted">Every lesson, tutor and learning material at AFRA is free. No tuition, no equipment to buy, no travel, and no fee that quietly appears later.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-teal/10 bg-cream p-6 shadow-card transition hover:shadow-lift">
+            <div class="flex items-start gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal/10 text-teal">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v6c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V6l7-2.5Z" /><path d="m9 11.8 2.1 2.1 4-4.2" /></svg>
+              </span>
+              <div>
+                <h3 data-i18n="safe-and-amp-supportive-environment" class="font-display text-[1.0625rem] font-bold text-teal">Safe &amp; Supportive Environment</h3>
+                <p data-i18n="students-are-known-by-the-name-they" class="mt-2 text-[0.9375rem] leading-relaxed text-muted">Students are known by the name they choose. Tutors are interviewed before they meet a student, lessons stay inside the channel a student agrees to, and a coordinator is one message away.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-teal/10 bg-cream p-6 shadow-card transition hover:shadow-lift">
+            <div class="flex items-start gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal/10 text-teal">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.4 2.7-5.4 6-5.4s6 2 6 5.4" /><path d="M16.2 5.2a3.2 3.2 0 0 1 0 5.6" /><path d="M17.4 14.9c2.2.7 3.6 2.4 3.6 5.1" /></svg>
+              </span>
+              <div>
+                <h3 data-i18n="flexible-1-on-1-and-amp-group" class="font-display text-[1.0625rem] font-bold text-teal">Flexible 1-on-1 &amp; Group Learning</h3>
+                <p data-i18n="one-tutor-for-one-student-when-a" class="mt-2 text-[0.9375rem] leading-relaxed text-muted">One tutor for one student when a subject needs focus, or a small group when learning together works better. Timetables bend around school, work, power cuts and time zones.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subjects" class="py-16 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p data-i18n="subjects-and-amp-learning-tracks" class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">Subjects &amp; learning tracks</p>
+        <h2 data-i18n="pick-the-subject-you-want-to-get" class="mt-3 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-teal sm:text-[2.15rem]">Pick the subject you want to get better at</h2>
+        <div class="afra-rule mt-5"></div>
+        <p data-i18n="every-track-starts-where-the-student-actually" class="mt-5 text-[1rem] leading-relaxed text-muted">Every track starts where the student actually is, not where a syllabus assumes she should be. Choose a subject below to see what our tutors cover.</p>
+      </div>
+
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div data-i18n-aria-label="aria-filter-subjects" class="flex flex-wrap gap-2" role="group" aria-label="Filter subjects">
+          <button data-i18n="all-subjects" type="button" class="subject-filter rounded-full border border-teal bg-teal px-4 py-2 text-[0.8125rem] font-semibold text-cream transition hover:bg-teal-deep" data-filter="all" aria-pressed="true">All subjects</button>
+          <button data-i18n="mathematics" type="button" class="subject-filter rounded-full border border-teal/20 bg-white px-4 py-2 text-[0.8125rem] font-semibold text-teal transition hover:border-teal/45 hover:bg-teal/5" data-filter="math" aria-pressed="false">Mathematics</button>
+          <button data-i18n="english" type="button" class="subject-filter rounded-full border border-teal/20 bg-white px-4 py-2 text-[0.8125rem] font-semibold text-teal transition hover:border-teal/45 hover:bg-teal/5" data-filter="english" aria-pressed="false">English</button>
+          <button data-i18n="coding-and-amp-web-development" type="button" class="subject-filter rounded-full border border-teal/20 bg-white px-4 py-2 text-[0.8125rem] font-semibold text-teal transition hover:border-teal/45 hover:bg-teal/5" data-filter="code" aria-pressed="false">Coding &amp; web development</button>
+        </div>
+        <p data-i18n="showing-all-10-lessons" id="subject-count" class="text-[0.8125rem] font-medium text-muted" aria-live="polite">Showing all 10 lessons</p>
+      </div>
+
+      <div id="subject-grid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="math">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-teal/5 text-teal">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 5v3M19 5v3M9 19h6M12 8v11" /><path d="M8.5 11.5 15.5 17M15.5 11.5 8.5 17" opacity=".45" /></svg>
+            </span>
+            <span data-i18n="mathematics" class="rounded-full bg-teal/5 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-teal">Mathematics</span>
+          </div>
+          <h3 data-i18n="basic-arithmetic" class="mt-4 font-display text-[1rem] font-bold text-ink">Basic arithmetic</h3>
+          <p data-i18n="number-sense-fractions-decimals-and-percentages-rebuilt" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Number sense, fractions, decimals and percentages, rebuilt from the ground up without shame.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="math">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-teal/5 text-teal">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 6l4 7 2.5-4L20 17Z" /><path d="M4 20h16" /></svg>
+            </span>
+            <span data-i18n="mathematics" class="rounded-full bg-teal/5 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-teal">Mathematics</span>
+          </div>
+          <h3 data-i18n="algebra" class="mt-4 font-display text-[1rem] font-bold text-ink">Algebra</h3>
+          <p data-i18n="equations-functions-and-graphs-taught-with-worked" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Equations, functions and graphs, taught with worked examples she can keep.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="math">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-teal/5 text-teal">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5" /><path d="M12 5.6 18.6 17H5.4Z" /></svg>
+            </span>
+            <span data-i18n="mathematics" class="rounded-full bg-teal/5 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-teal">Mathematics</span>
+          </div>
+          <h3 data-i18n="geometry" class="mt-4 font-display text-[1rem] font-bold text-ink">Geometry</h3>
+          <p data-i18n="angles-triangles-circles-and-coordinates-drawn-and" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Angles, triangles, circles and coordinates, drawn and proved step by step.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="math">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-teal/5 text-teal">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4-1 5-6 8-6s4 6 8 6" /><path d="M4 12c3 0 4-5 8-5s5 5 8 5" opacity=".5" /><path d="M4 5h6" opacity=".5" /></svg>
+            </span>
+            <span data-i18n="mathematics" class="rounded-full bg-teal/5 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-teal">Mathematics</span>
+          </div>
+          <h3 data-i18n="calculus" class="mt-4 font-display text-[1rem] font-bold text-ink">Calculus</h3>
+          <p data-i18n="limits-derivatives-and-integrals-for-university-entrance" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Limits, derivatives and integrals for university entrance and first-year coursework.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="english">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-gold-soft text-gold-deep">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.2-2.9-.5L5 20l1.2-3.2A6 6 0 0 1 4 12.5C4 8.9 7.6 6 12 6s8 2.9 8 6.5Z" /><path d="M9 12h6M9 9.5h6" opacity=".5" /></svg>
+            </span>
+            <span data-i18n="english" class="rounded-full bg-gold-soft px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gold-deep">English</span>
+          </div>
+          <h3 data-i18n="speaking-and-conversation" class="mt-4 font-display text-[1rem] font-bold text-ink">Speaking and conversation</h3>
+          <p data-i18n="half-an-hour-of-talking-no-grammar" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Half an hour of talking, no grammar drills, for anyone who freezes when they speak.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="english">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-gold-soft text-gold-deep">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h5v15H6a2 2 0 0 0-2 2Z" /><path d="M20 19V6a2 2 0 0 0-2-2h-5v15h5a2 2 0 0 1 2 2Z" opacity=".5" /><path d="M7 8.5h1.5M7 12h1.5" /></svg>
+            </span>
+            <span data-i18n="english" class="rounded-full bg-gold-soft px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gold-deep">English</span>
+          </div>
+          <h3 data-i18n="reading-and-writing" class="mt-4 font-display text-[1rem] font-bold text-ink">Reading and writing</h3>
+          <p data-i18n="short-texts-clear-sentences-and-written-answers" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Short texts, clear sentences and written answers, built around the situations she actually meets.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="english">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-gold-soft text-gold-deep">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.2 2.3 3.3 5 3.3 8s-1.1 5.7-3.3 8c-2.2-2.3-3.3-5-3.3-8S9.8 6.3 12 4Z" /></svg>
+            </span>
+            <span data-i18n="english" class="rounded-full bg-gold-soft px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gold-deep">English</span>
+          </div>
+          <h3 data-i18n="listening-and-pronunciation" class="mt-4 font-display text-[1rem] font-bold text-ink">Listening and pronunciation</h3>
+          <p data-i18n="slow-audio-repeat-after-me-practice-and" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Slow audio, repeat-after-me practice and everyday phrases she can use the same day.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="code">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-ink/5 text-ink">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4" /><path d="m13.5 5-3 14" opacity=".5" /></svg>
+            </span>
+            <span data-i18n="coding-and-amp-web-development" class="rounded-full bg-ink/5 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-ink">Coding &amp; web development</span>
+          </div>
+          <h3 data-i18n="your-first-web-page-html-and-css" class="mt-4 font-display text-[1rem] font-bold text-ink">Your first web page: HTML and CSS</h3>
+          <p data-i18n="tags-text-colour-and-layout-ending-with" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Tags, text, colour and layout, ending with a page she built herself and can show.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="code">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-ink/5 text-ink">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11" rx="2" /><path d="M8 20h8M12 16v4" /><path d="M7.5 9h4M7.5 12h7" opacity=".45" /></svg>
+            </span>
+            <span data-i18n="coding-and-amp-web-development" class="rounded-full bg-ink/5 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-ink">Coding &amp; web development</span>
+          </div>
+          <h3 data-i18n="javascript-basics" class="mt-4 font-display text-[1rem] font-bold text-ink">JavaScript basics</h3>
+          <p data-i18n="variables-clicks-and-small-interactions-that-make" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Variables, clicks and small interactions that make a page do something.</p>
+        </article>
+        <article class="course-card flex h-full flex-col rounded-2xl border border-teal/10 bg-white p-5 shadow-card hover:shadow-lift" data-track="code">
+          <div class="flex items-start justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-ink/5 text-ink">
+              <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c3 3.2 4.5 6 4.5 8.6A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.4C7.5 10 9 7.2 12 4Z" /><path d="M9.5 20h5" /></svg>
+            </span>
+            <span data-i18n="coding-and-amp-web-development" class="rounded-full bg-ink/5 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-ink">Coding &amp; web development</span>
+          </div>
+          <h3 data-i18n="python-basics" class="mt-4 font-display text-[1rem] font-bold text-ink">Python basics</h3>
+          <p data-i18n="variables-loops-functions-and-small-scripts-on" class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">Variables, loops, functions and small scripts, on a phone-friendly editor.</p>
+        </article>
+      </div>
+
+      <p class="mt-7 rounded-2xl border border-dashed border-teal/20 bg-white/60 px-5 py-4 text-[0.9375rem] text-muted">
+        <span data-i18n="not-sure-where-to-start" class="font-semibold text-teal">Not sure where to start?</span> <span data-i18n="pick-the-subject-that-feels-closest-in">Pick the subject that feels closest in the form and a coordinator will help you find the right starting point.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="how" class="bg-teal py-16 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p data-i18n="how-it-works-2" class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold">How it works</p>
+        <h2 data-i18n="two-ways-in-three-steps-each" class="mt-3 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-cream sm:text-[2.15rem]">Two ways in, three steps each</h2>
+        <p data-i18n="whether-you-are-a-student-looking-for" class="mt-4 text-[1rem] leading-relaxed text-cream/75">Whether you are a student looking for a tutor or a tutor with an hour to give, the path is short and a person walks it with you.</p>
+      </div>
+
+      <div data-i18n-aria-label="aria-how-afra-works-for-students-and-for" class="mt-9 inline-flex rounded-2xl border border-cream/15 bg-cream/10 p-1.5" role="tablist" aria-label="How AFRA works for students and for tutors">
+        <button data-i18n="for-students" type="button" id="tab-students" role="tab" aria-selected="true" aria-controls="panel-students" tabindex="0" class="how-pill rounded-xl px-4 py-2.5 text-[0.8125rem] font-semibold text-cream/80 transition aria-selected:bg-cream aria-selected:text-teal sm:px-5 sm:text-sm">For Students</button>
+        <button data-i18n="for-volunteer-tutors" type="button" id="tab-tutors" role="tab" aria-selected="false" aria-controls="panel-tutors" tabindex="-1" class="how-pill rounded-xl px-4 py-2.5 text-[0.8125rem] font-semibold text-cream/80 transition aria-selected:bg-cream aria-selected:text-teal sm:px-5 sm:text-sm">For Volunteer Tutors</button>
+      </div>
+
+      <div id="panel-students" role="tabpanel" aria-labelledby="tab-students" tabindex="0" class="mt-8">
+        <ol class="grid gap-4 md:grid-cols-3">
+          <li class="rounded-2xl border border-cream/15 bg-cream/[0.07] p-6">
+            <span data-i18n="step-01" class="inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold">Step 01</span>
+            <h3 data-i18n="apply-online" class="mt-3 font-display text-[1.0625rem] font-bold text-cream">Apply online</h3>
+            <p data-i18n="fill-in-the-student-form-below-two" class="mt-2 text-[0.9375rem] leading-relaxed text-cream/75">Fill in the student form below. Two minutes, no documents, no fees. Tell us the subject, your level and how we can reach you safely.</p>
+          </li>
+          <li class="rounded-2xl border border-cream/15 bg-cream/[0.07] p-6">
+            <span data-i18n="step-02" class="inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold">Step 02</span>
+            <h3 data-i18n="get-matched-with-a-tutor" class="mt-3 font-display text-[1.0625rem] font-bold text-cream">Get matched with a tutor</h3>
+            <p data-i18n="we-look-for-a-volunteer-who-teaches" class="mt-2 text-[0.9375rem] leading-relaxed text-cream/75">We look for a volunteer who teaches your subject, speaks a language you are comfortable in, and shares a workable hour across time zones.</p>
+          </li>
+          <li class="rounded-2xl border border-cream/15 bg-cream/[0.07] p-6">
+            <span data-i18n="step-03" class="inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold">Step 03</span>
+            <h3 data-i18n="start-learning" class="mt-3 font-display text-[1.0625rem] font-bold text-cream">Start learning</h3>
+            <p data-i18n="lessons-run-on-whatsapp-video-call-zoom" class="mt-2 text-[0.9375rem] leading-relaxed text-cream/75">Lessons run on WhatsApp video call, Zoom or Google Meet, one-to-one or in a small group. If data is tight, switch to audio-only or voice notes and keep going.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div id="panel-tutors" role="tabpanel" aria-labelledby="tab-tutors" tabindex="0" class="mt-8" hidden>
+        <ol class="grid gap-4 md:grid-cols-3">
+          <li class="rounded-2xl border border-cream/15 bg-cream/[0.07] p-6">
+            <span data-i18n="step-01" class="inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold">Step 01</span>
+            <h3 data-i18n="submit-your-expertise" class="mt-3 font-display text-[1.0625rem] font-bold text-cream">Submit your expertise</h3>
+            <p data-i18n="tell-us-what-you-can-teach-the" class="mt-2 text-[0.9375rem] leading-relaxed text-cream/75">Tell us what you can teach, the languages you speak and the hours you can give each week. An hour a week is genuinely enough to start.</p>
+          </li>
+          <li class="rounded-2xl border border-cream/15 bg-cream/[0.07] p-6">
+            <span data-i18n="step-02" class="inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold">Step 02</span>
+            <h3 data-i18n="quick-onboarding-and-amp-verification" class="mt-3 font-display text-[1.0625rem] font-bold text-cream">Quick onboarding &amp; verification</h3>
+            <p data-i18n="a-short-conversation-an-interview-and-a" class="mt-2 text-[0.9375rem] leading-relaxed text-cream/75">A short conversation, an interview, and a safeguarding briefing. Nobody meets a student before this is done.</p>
+          </li>
+          <li class="rounded-2xl border border-cream/15 bg-cream/[0.07] p-6">
+            <span data-i18n="step-03" class="inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold">Step 03</span>
+            <h3 data-i18n="teach-and-amp-mentor" class="mt-3 font-display text-[1.0625rem] font-bold text-cream">Teach &amp; mentor</h3>
+            <p data-i18n="you-are-matched-with-a-student-who" class="mt-2 text-[0.9375rem] leading-relaxed text-cream/75">You are matched with a student who needs your subject, given materials and a suggested plan, and backed by a coordinator when something needs sorting.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="founders" class="border-t border-teal/10 bg-white py-16 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p data-i18n="meet-the-founders" class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">Meet the founders</p>
+        <h2 data-i18n="the-three-people-behind-afra" class="mt-3 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-teal sm:text-[2.15rem]">The three people behind AFRA</h2>
+        <div class="afra-rule mt-5"></div>
+        <p data-i18n="afra-started-with-a-simple-question-between" class="mt-5 text-[1rem] leading-relaxed text-muted">AFRA started with a simple question between friends: if we each teach one student, how many girls could keep learning this year? These three still run it.</p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="rounded-2xl border border-teal/10 bg-cream p-6 shadow-card transition hover:shadow-lift">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gold font-display text-xl font-extrabold text-ink ring-4 ring-gold/20" aria-hidden="true">A</span>
+            <div>
+              <h3 data-i18n="anna" class="font-display text-[1.0625rem] font-bold text-teal">Anna</h3>
+              <p data-i18n="co-founder" class="text-[0.8125rem] font-medium text-muted">Co-Founder</p>
+            </div>
+          </div>
+          <p data-i18n="curriculum-and-amp-tutor-coordination" class="mt-4 inline-flex rounded-full bg-gold-soft px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-gold-deep">Curriculum &amp; Tutor Coordination</p>
+          <p data-i18n="shapes-the-learning-tracks-and-pairs-each" class="mt-3 text-[0.9375rem] leading-relaxed text-muted">Shapes the learning tracks and pairs each student with the volunteer whose subject and hours actually fit.</p>
+        </article>
+
+        <article class="rounded-2xl border border-teal/10 bg-cream p-6 shadow-card transition hover:shadow-lift">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-ink font-display text-xl font-extrabold text-cream ring-4 ring-ink/15" aria-hidden="true">M</span>
+            <div>
+              <h3 data-i18n="maria" class="font-display text-[1.0625rem] font-bold text-teal">Maria</h3>
+              <p data-i18n="co-founder" class="text-[0.8125rem] font-medium text-muted">Co-Founder</p>
+            </div>
+          </div>
+          <p data-i18n="community-and-amp-academic-partnerships" class="mt-4 inline-flex rounded-full bg-ink/5 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink">Community &amp; Academic Partnerships</p>
+          <p data-i18n="works-with-schools-volunteers-and-partners-who" class="mt-3 text-[0.9375rem] leading-relaxed text-muted">Works with schools, volunteers and partners who help AFRA reach the students we cannot find alone.</p>
+        </article>
+
+        <article class="rounded-2xl border border-teal/10 bg-cream p-6 shadow-card transition hover:shadow-lift sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-teal font-display text-xl font-extrabold text-gold ring-4 ring-gold/20" aria-hidden="true">A</span>
+            <div>
+              <h3 data-i18n="ahsan" class="font-display text-[1.0625rem] font-bold text-teal">Ahsan</h3>
+              <p data-i18n="co-founder" class="text-[0.8125rem] font-medium text-muted">Co-Founder</p>
+            </div>
+          </div>
+          <p data-i18n="operations-and-amp-student-outreach" class="mt-4 inline-flex rounded-full bg-teal/5 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-teal">Technology &amp; Web</p>
+          <p data-i18n="keeps-applications-moving-answers-students-directly-and" class="mt-3 text-[0.9375rem] leading-relaxed text-muted">Builds and runs the AFRA website and the tools behind it, so students can apply and tutors can sign up without friction.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="py-16 lg:py-24">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p data-i18n="join-us-2" class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">Join us</p>
+        <h2 data-i18n="apply-in-two-minutes" class="mt-3 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-teal sm:text-[2.15rem]">Apply in two minutes</h2>
+        <p data-i18n="students-and-tutors-use-the-same-form" class="mx-auto mt-4 max-w-xl text-[1rem] leading-relaxed text-muted">Students and tutors use the same form. Pick your side, fill in what we ask, and a real person replies.</p>
+      </div>
+
+      <div class="mt-9 rounded-3xl border border-teal/10 bg-white p-4 shadow-lift sm:p-7 lg:p-9">
+        <div data-i18n-aria-label="aria-choose-student-registration-or-tutor-application" class="grid grid-cols-2 gap-1.5 rounded-2xl bg-teal/5 p-1.5" role="tablist" aria-label="Choose student registration or tutor application">
+          <button data-i18n="student-registration" type="button" id="formtab-student" role="tab" aria-selected="true" aria-controls="formpanel-student" tabindex="0" class="tab-btn rounded-xl px-3 py-2.5 text-[0.8125rem] font-semibold text-teal transition sm:text-sm">Student Registration</button>
+          <button data-i18n="tutor-application" type="button" id="formtab-tutor" role="tab" aria-selected="false" aria-controls="formpanel-tutor" tabindex="-1" class="tab-btn rounded-xl px-3 py-2.5 text-[0.8125rem] font-semibold text-teal transition sm:text-sm">Tutor Application</button>
+        </div>
+
+        <div id="formpanel-student" role="tabpanel" aria-labelledby="formtab-student" tabindex="0" class="mt-7">
+          <form id="student-form" novalidate class="grid gap-5 sm:grid-cols-2 sm:items-end">
+            <div class="sm:col-span-2">
+              <label for="s-name" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="full-name-or-a-nickname">Full name or a nickname</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <p data-i18n="this-is-the-only-name-your-tutor" id="s-name-hint" class="mt-1 text-[0.75rem] leading-relaxed text-muted">This is the only name your tutor will see. A nickname is fine and often safer.</p>
+              <input data-i18n-placeholder="ph-e-g-laila" id="s-name" name="name" type="text" autocomplete="nickname" aria-describedby="s-name-hint s-name-error" class="form-field mt-2 w-full rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="e.g. Laila" />
+              <p id="s-name-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div>
+              <label for="s-age" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="age-group">Age group</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <select id="s-age" name="age_group" aria-describedby="s-age-error" class="form-field select-field mt-2 w-full appearance-none rounded-xl border border-teal/15 bg-cream py-2.5 pl-3.5 pr-10 text-[0.9375rem] text-ink focus:border-teal focus:bg-white focus:outline-none">
+                <option data-i18n="select-your-age-group" value="">Select your age group</option>
+                <option data-i18n="under-12" value="Under 12">Under 12</option>
+                <option data-i18n="12-to-14" value="12 to 14">12 to 14</option>
+                <option data-i18n="15-to-17" value="15 to 17">15 to 17</option>
+                <option data-i18n="18-to-24" value="18 to 24">18 to 24</option>
+                <option data-i18n="25-and-over" value="25 and over">25 and over</option>
+              </select>
+              <p id="s-age-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div>
+              <label for="s-level" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="what-is-your-english-level">What is your English level?</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <select id="s-level" name="english_level" aria-describedby="s-level-error" class="form-field select-field mt-2 w-full appearance-none rounded-xl border border-teal/15 bg-cream py-2.5 pl-3.5 pr-10 text-[0.9375rem] text-ink focus:border-teal focus:bg-white focus:outline-none">
+                <option data-i18n="select-your-english-level" value="">Select your English level</option>
+                <option data-i18n="beginner" value="Beginner">Beginner</option>
+                <option data-i18n="elementary" value="Elementary">Elementary</option>
+                <option data-i18n="pre-intermediate" value="Pre-intermediate">Pre-intermediate</option>
+                <option data-i18n="intermediate" value="Intermediate">Intermediate</option>
+                <option data-i18n="upper-intermediate" value="Upper-intermediate">Upper-intermediate</option>
+                <option data-i18n="advanced" value="Advanced">Advanced</option>
+              </select>
+              <p id="s-level-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="s-city" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="city-or-region">City or region</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <p data-i18n="so-we-can-match-your-time-zone" id="s-city-hint" class="mt-1 text-[0.75rem] leading-relaxed text-muted">So we can match your time zone and language.</p>
+              <input data-i18n-placeholder="ph-e-g-herat" id="s-city" name="city" type="text" autocomplete="address-level2" aria-describedby="s-city-hint s-city-error" class="form-field mt-2 w-full rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="e.g. Herat" />
+              <p id="s-city-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <fieldset id="s-subjects-group" class="sm:col-span-2" aria-describedby="s-subjects-error">
+              <legend class="text-[0.8125rem] font-semibold text-ink"><span data-i18n="what-would-you-like-to-study">What would you like to study?</span> <span class="text-gold-deep" aria-hidden="true">*</span></legend>
+              <p data-i18n="choose-as-many-as-you-like-one" class="mt-1 text-[0.75rem] leading-relaxed text-muted">Choose as many as you like. One is enough to start.</p>
+              <div class="mt-2.5 grid gap-2 sm:grid-cols-3">
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="subjects" value="Mathematics" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="mathematics">Mathematics</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="subjects" value="English" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="english">English</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="subjects" value="Coding and web development basics" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="coding-and-amp-web-development-basics">Coding &amp; web development basics</span></label>
+              </div>
+              <p id="s-subjects-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </fieldset>
+
+            <fieldset id="s-teacher-group" class="sm:col-span-2" aria-describedby="s-teacher-error">
+              <legend class="text-[0.8125rem] font-semibold text-ink"><span data-i18n="do-you-want-a-female-teacher-a">Do you want a female teacher, a male teacher, or does it not matter?</span> <span class="text-gold-deep" aria-hidden="true">*</span></legend>
+              <div class="mt-2.5 grid gap-2 sm:grid-cols-3">
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="teacher_preference" value="Female teacher" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="female-teacher">Female teacher</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="teacher_preference" value="Male teacher" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="male-teacher">Male teacher</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="teacher_preference" value="It doesn't matter" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="it-doesn-t-matter">It doesn't matter</span></label>
+              </div>
+              <p id="s-teacher-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </fieldset>
+
+            <fieldset id="s-internet-group" class="sm:col-span-2" aria-describedby="s-internet-error">
+              <legend class="text-[0.8125rem] font-semibold text-ink"><span data-i18n="do-you-have-serious-internet-problems">Do you have serious internet problems?</span> <span class="text-gold-deep" aria-hidden="true">*</span></legend>
+              <div class="mt-2.5 grid gap-2 sm:grid-cols-3">
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="internet" value="Yes, I have serious problems" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="yes-i-have-serious-problems">Yes, I have serious problems</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="internet" value="Sometimes I have problems" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="sometimes-i-have-problems">Sometimes I have problems</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="internet" value="No, my internet is fine" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="no-my-internet-is-fine">No, my internet is fine</span></label>
+              </div>
+              <p id="s-internet-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </fieldset>
+
+            <fieldset id="s-platform-group" class="sm:col-span-2" aria-describedby="s-platform-error">
+              <legend class="text-[0.8125rem] font-semibold text-ink"><span data-i18n="are-you-ready-to-have-lessons-via">Are you ready to have lessons via WhatsApp, Zoom, or Google Meet?</span> <span class="text-gold-deep" aria-hidden="true">*</span></legend>
+              <div class="mt-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="lesson_platform" value="WhatsApp" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="whatsapp">WhatsApp</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="lesson_platform" value="Zoom" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="zoom">Zoom</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="lesson_platform" value="Google Meet" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="google-meet">Google Meet</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="radio" name="lesson_platform" value="Any of these" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="any-of-these">Any of these</span></label>
+              </div>
+              <p id="s-platform-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </fieldset>
+
+            <div>
+              <label for="s-method" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="preferred-contact-method">Preferred contact method</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <select id="s-method" name="contact_method" aria-describedby="s-method-error" class="form-field select-field mt-2 w-full appearance-none rounded-xl border border-teal/15 bg-cream py-2.5 pl-3.5 pr-10 text-[0.9375rem] text-ink focus:border-teal focus:bg-white focus:outline-none">
+                <option data-i18n="select-a-method" value="">Select a method</option>
+                <option data-i18n="whatsapp" value="WhatsApp">WhatsApp</option>
+                <option data-i18n="telegram" value="Telegram">Telegram</option>
+                <option data-i18n="email" value="Email">Email</option>
+              </select>
+              <p id="s-method-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div>
+              <label for="s-handle" id="s-handle-label" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="your-contact-handle">Your contact handle</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <p data-i18n="a-phone-number-for-whatsapp-or-telegram" id="s-handle-hint" class="mt-1 text-[0.75rem] leading-relaxed text-muted">A phone number for WhatsApp or Telegram, or an email address.</p>
+              <input id="s-handle" name="contact_handle" type="text" aria-describedby="s-handle-hint s-handle-error" class="form-field mt-2 w-full rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="+93 ..." />
+              <p id="s-handle-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="s-goals" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="what-do-you-want-to-be-able">What do you want to be able to do?</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <p data-i18n="one-or-two-sentences-is-plenty-this" id="s-goals-hint" class="mt-1 text-[0.75rem] leading-relaxed text-muted">One or two sentences is plenty. This is what we use to choose your tutor.</p>
+              <textarea data-i18n-placeholder="ph-i-want-to-pass-my-grade-12" id="s-goals" name="goals" rows="4" aria-describedby="s-goals-hint s-goals-error" class="form-field mt-2 w-full resize-y rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="I want to pass my grade 12 maths exam and then study engineering."></textarea>
+              <p id="s-goals-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="flex flex-col gap-3 border-t border-teal/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p data-i18n="we-use-these-details-only-to-match" class="max-w-sm text-[0.75rem] leading-relaxed text-muted">We use these details only to match you with a tutor. Nothing is published or shared outside AFRA.</p>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3 text-[0.9375rem] font-semibold text-cream shadow-card transition hover:bg-teal-deep disabled:cursor-not-allowed disabled:opacity-70">
+                  <span data-i18n="submit-student-application" class="submit-label">Submit Student Application</span>
+                  <svg viewBox="0 0 20 20" class="dir-icon h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4" /></svg>
+                </button>
+              </div>
+              <p id="student-status" class="mt-3 text-[0.8125rem] font-medium text-teal" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div id="student-success" class="hidden rounded-2xl border border-teal/15 bg-cream p-6 text-center sm:p-8" role="status" aria-live="polite">
+            <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-teal text-gold">
+              <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" /></svg>
+            </span>
+            <h3 data-i18n="your-application-is-in" class="mt-4 font-display text-[1.25rem] font-bold text-teal">Your application is in</h3>
+            <p id="student-success-body" class="mx-auto mt-2 max-w-md text-[0.9375rem] leading-relaxed text-muted"></p>
+            <ul class="mx-auto mt-5 max-w-md space-y-2 text-left text-[0.875rem] text-muted">
+              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span><span data-i18n="a-coordinator-reads-it-and-looks-for">A coordinator reads it and looks for a tutor who fits your subject and level.</span></li>
+              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span><span data-i18n="we-contact-you-on-the-channel-you">We contact you on the channel you chose to agree a first lesson time.</span></li>
+              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span><span data-i18n="nothing-is-shared-publicly-and-you-can">Nothing is shared publicly, and you can ask us to delete your details at any point.</span></li>
+            </ul>
+            <button data-i18n="submit-another-application" type="button" id="student-again" class="mt-6 inline-flex items-center gap-2 rounded-xl border border-teal/25 px-4 py-2.5 text-[0.875rem] font-semibold text-teal transition hover:bg-teal/5">Submit another application</button>
+          </div>
+        </div>
+
+        <div id="formpanel-tutor" role="tabpanel" aria-labelledby="formtab-tutor" tabindex="0" class="mt-7" hidden>
+          <form id="tutor-form" novalidate class="grid gap-5 sm:grid-cols-2 sm:items-end">
+            <div>
+              <label for="t-name" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="full-name">Full name</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <input data-i18n-placeholder="ph-e-g-anna-weber" id="t-name" name="name" type="text" autocomplete="name" aria-describedby="t-name-error" class="form-field mt-2 w-full rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="e.g. Anna Weber" />
+              <p id="t-name-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div>
+              <label for="t-country" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="country-and-time-zone">Country and time zone</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <p data-i18n="we-use-this-to-find-students-whose" id="t-country-hint" class="mt-1 text-[0.75rem] leading-relaxed text-muted">We use this to find students whose day overlaps yours.</p>
+              <input data-i18n-placeholder="ph-e-g-germany-cet-utc-1" id="t-country" name="country_timezone" type="text" autocomplete="country-name" aria-describedby="t-country-hint t-country-error" class="form-field mt-2 w-full rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="e.g. Germany (CET, UTC+1)" />
+              <p id="t-country-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <fieldset id="t-subjects-group" class="sm:col-span-2" aria-describedby="t-subjects-error">
+              <legend class="text-[0.8125rem] font-semibold text-ink"><span data-i18n="subjects-you-can-teach">Subjects you can teach</span> <span class="text-gold-deep" aria-hidden="true">*</span></legend>
+              <div class="mt-2.5 grid gap-2 sm:grid-cols-3">
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="teach_subjects" value="Mathematics" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="mathematics">Mathematics</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="teach_subjects" value="English" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="english">English</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="teach_subjects" value="Coding and web development basics" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="coding-and-amp-web-development-basics">Coding &amp; web development basics</span></label>
+              </div>
+              <p id="t-subjects-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </fieldset>
+
+            <fieldset id="t-languages-group" class="sm:col-span-2" aria-describedby="t-languages-error">
+              <legend class="text-[0.8125rem] font-semibold text-ink"><span data-i18n="languages-you-can-teach-in">Languages you can teach in</span> <span class="text-gold-deep" aria-hidden="true">*</span></legend>
+              <div class="mt-2.5 grid gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="languages" value="English" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="english">English</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="languages" value="Dari" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="dari">Dari</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="languages" value="Pashto" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="pashto">Pashto</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="languages" value="Urdu" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="urdu">Urdu</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="languages" value="Arabic" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="arabic">Arabic</span></label>
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal/15 bg-cream px-3 py-2 text-[0.875rem] text-ink transition hover:border-teal/35"><input type="checkbox" name="languages" value="Other" class="h-4 w-4 shrink-0 accent-teal" /> <span data-i18n="other">Other</span></label>
+              </div>
+              <p id="t-languages-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </fieldset>
+
+            <div>
+              <label for="t-hours" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="hours-you-can-give-each-week">Hours you can give each week</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <p data-i18n="one-hour-is-a-real-contribution-you" id="t-hours-hint" class="mt-1 text-[0.75rem] leading-relaxed text-muted">One hour is a real contribution. You can change this later.</p>
+              <input data-i18n-placeholder="ph-e-g-2" id="t-hours" name="weekly_hours" type="number" min="1" max="40" step="1" inputmode="numeric" aria-describedby="t-hours-hint t-hours-error" class="form-field mt-2 w-full rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="e.g. 2" />
+              <p id="t-hours-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div>
+              <label for="t-method" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="preferred-contact-method">Preferred contact method</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <select id="t-method" name="contact_method" aria-describedby="t-method-error" class="form-field select-field mt-2 w-full appearance-none rounded-xl border border-teal/15 bg-cream py-2.5 pl-3.5 pr-10 text-[0.9375rem] text-ink focus:border-teal focus:bg-white focus:outline-none">
+                <option data-i18n="select-a-method" value="">Select a method</option>
+                <option data-i18n="whatsapp" value="WhatsApp">WhatsApp</option>
+                <option data-i18n="telegram" value="Telegram">Telegram</option>
+                <option data-i18n="email" value="Email">Email</option>
+              </select>
+              <p id="t-method-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="t-handle" id="t-handle-label" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="your-contact-handle">Your contact handle</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <p data-i18n="a-phone-number-for-whatsapp-or-telegram" id="t-handle-hint" class="mt-1 text-[0.75rem] leading-relaxed text-muted">A phone number for WhatsApp or Telegram, or an email address.</p>
+              <input id="t-handle" name="contact_handle" type="text" aria-describedby="t-handle-hint t-handle-error" class="form-field mt-2 w-full rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="you@example.com" />
+              <p id="t-handle-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="t-bio" class="block text-[0.8125rem] font-semibold text-ink"><span data-i18n="short-bio-and-teaching-experience">Short bio and teaching experience</span> <span class="text-gold-deep" aria-hidden="true">*</span></label>
+              <p data-i18n="what-you-teach-who-you-have-taught" id="t-bio-hint" class="mt-1 text-[0.75rem] leading-relaxed text-muted">What you teach, who you have taught before, and how you like to run a lesson.</p>
+              <textarea data-i18n-placeholder="ph-i-am-a-maths-teacher-in-berlin" id="t-bio" name="bio" rows="4" aria-describedby="t-bio-hint t-bio-error" class="form-field mt-2 w-full resize-y rounded-xl border border-teal/15 bg-cream px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-muted/60 focus:border-teal focus:bg-white focus:outline-none" placeholder="I am a maths teacher in Berlin. I have tutored students aged 14 to 18 for three years, mostly algebra and geometry."></textarea>
+              <p id="t-bio-error" class="field-error mt-1.5 items-center gap-1.5 text-[0.75rem] font-medium text-[#B42318]"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="flex flex-col gap-3 border-t border-teal/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p data-i18n="every-tutor-is-interviewed-before-being-matched" class="max-w-sm text-[0.75rem] leading-relaxed text-muted">Every tutor is interviewed before being matched with a student.</p>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3 text-[0.9375rem] font-semibold text-cream shadow-card transition hover:bg-teal-deep disabled:cursor-not-allowed disabled:opacity-70">
+                  <span data-i18n="submit-tutor-application" class="submit-label">Submit Tutor Application</span>
+                  <svg viewBox="0 0 20 20" class="dir-icon h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4" /></svg>
+                </button>
+              </div>
+              <p id="tutor-status" class="mt-3 text-[0.8125rem] font-medium text-teal" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div id="tutor-success" class="hidden rounded-2xl border border-teal/15 bg-cream p-6 text-center sm:p-8" role="status" aria-live="polite">
+            <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-teal text-gold">
+              <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" /></svg>
+            </span>
+            <h3 data-i18n="thank-you-for-volunteering" class="mt-4 font-display text-[1.25rem] font-bold text-teal">Thank you for volunteering</h3>
+            <p id="tutor-success-body" class="mx-auto mt-2 max-w-md text-[0.9375rem] leading-relaxed text-muted"></p>
+            <ul class="mx-auto mt-5 max-w-md space-y-2 text-left text-[0.875rem] text-muted">
+              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span><span data-i18n="we-read-your-application-and-come-back">We read your application and come back to you on the channel you chose.</span></li>
+              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span><span data-i18n="a-short-call-follows-then-an-interview">A short call follows, then an interview and a safeguarding briefing.</span></li>
+              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span><span data-i18n="once-that-is-done-we-match-you">Once that is done we match you with a student and help plan the first lesson.</span></li>
+            </ul>
+            <button data-i18n="submit-another-application" type="button" id="tutor-again" class="mt-6 inline-flex items-center gap-2 rounded-xl border border-teal/25 px-4 py-2.5 text-[0.875rem] font-semibold text-teal transition hover:bg-teal/5">Submit another application</button>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="mt-6 rounded-xl border border-gold/40 bg-gold-soft px-4 py-3 text-[0.875rem] leading-relaxed text-ink">
+            <span data-i18n="this-form-needs-javascript-to-send-your">This form needs JavaScript to send your application. You can enable it in your browser, or email us directly at</span> <a href="mailto:contact@afra-academy.org" class="font-semibold underline">contact@afra-academy.org</a> <span data-i18n="with-the-same-details-and-we-will">with the same details and we will take it from there.</span>
+          </p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="border-t border-teal/10 bg-white py-16 lg:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p data-i18n="questions" class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">Questions</p>
+        <h2 data-i18n="the-things-people-ask-first" class="mt-3 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-teal sm:text-[2.15rem]">The things people ask first</h2>
+        <p data-i18n="if-your-question-is-not-here-write" class="mx-auto mt-4 max-w-xl text-[1rem] leading-relaxed text-muted">If your question is not here, write to us and a person will answer.</p>
+      </div>
+
+      <div class="mt-9 border-y border-teal/10">
+        <div>
+          <h3>
+            <button type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1" class="group flex w-full items-center justify-between gap-4 py-5 text-left">
+              <span data-i18n="is-afra-really-free" class="font-display text-[1rem] font-bold text-ink transition group-hover:text-teal">Is AFRA really free?</span>
+              <svg viewBox="0 0 20 20" class="faq-chevron h-5 w-5 shrink-0 text-teal" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+            </button>
+          </h3>
+          <div id="faq-panel-1" class="faq-panel" data-open="false" role="region" aria-labelledby="faq-btn-1">
+            <div><p data-i18n="yes-students-pay-nothing-and-tutors-are" class="faq-answer pb-5 pr-8 text-[0.9375rem] leading-relaxed text-muted">Yes. Students pay nothing, and tutors are not paid: AFRA is run entirely by volunteers. There is no tuition fee, no registration fee, no book to buy and no charge that appears later in the term.</p></div>
+          </div>
+        </div>
+
+        <div class="border-t border-teal/10">
+          <h3>
+            <button type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2" class="group flex w-full items-center justify-between gap-4 py-5 text-left">
+              <span data-i18n="how-do-you-keep-students-safe-and" class="font-display text-[1rem] font-bold text-ink transition group-hover:text-teal">How do you keep students safe and private?</span>
+              <svg viewBox="0 0 20 20" class="faq-chevron h-5 w-5 shrink-0 text-teal" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+            </button>
+          </h3>
+          <div id="faq-panel-2" class="faq-panel" data-open="false" role="region" aria-labelledby="faq-btn-2">
+            <div><p data-i18n="students-are-known-by-the-name-they-2" class="faq-answer pb-5 pr-8 text-[0.9375rem] leading-relaxed text-muted">Students are known by the name they choose, and we never publish a student's photo, address or contact details. Every tutor is interviewed before meeting anyone. Lessons stay inside the channel a student agrees to, a coordinator is copied on the first contact, and a parent, guardian or older sibling can be included at every step if a student wants that.</p></div>
+          </div>
+        </div>
+
+        <div class="border-t border-teal/10">
+          <h3>
+            <button type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3" class="group flex w-full items-center justify-between gap-4 py-5 text-left">
+              <span data-i18n="my-internet-is-slow-or-my-data" class="font-display text-[1rem] font-bold text-ink transition group-hover:text-teal">My internet is slow or my data is limited. Can I still learn?</span>
+              <svg viewBox="0 0 20 20" class="faq-chevron h-5 w-5 shrink-0 text-teal" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+            </button>
+          </h3>
+          <div id="faq-panel-3" class="faq-panel" data-open="false" role="region" aria-labelledby="faq-btn-3">
+            <div><p data-i18n="yes-and-you-are-not-the-only" class="faq-answer pb-5 pr-8 text-[0.9375rem] leading-relaxed text-muted">Yes, and you are not the only one. Lessons can run audio-only on WhatsApp, Zoom or Google Meet with the camera off, or move to voice notes and shared documents when a live call is not possible. Worksheets are sent as small files rather than video, and this website is built to open on a weak connection.</p></div>
+          </div>
+        </div>
+
+        <div class="border-t border-teal/10">
+          <h3>
+            <button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4" class="group flex w-full items-center justify-between gap-4 py-5 text-left">
+              <span data-i18n="how-much-time-do-volunteer-tutors-need" class="font-display text-[1rem] font-bold text-ink transition group-hover:text-teal">How much time do volunteer tutors need to give?</span>
+              <svg viewBox="0 0 20 20" class="faq-chevron h-5 w-5 shrink-0 text-teal" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+            </button>
+          </h3>
+          <div id="faq-panel-4" class="faq-panel" data-open="false" role="region" aria-labelledby="faq-btn-4">
+            <div><p data-i18n="one-hour-a-week-is-enough-to" class="faq-answer pb-5 pr-8 text-[0.9375rem] leading-relaxed text-muted">One hour a week is enough to start, and you choose the hours. Most tutors teach one or two sessions a week. If exams, work or travel get in the way for a while, tell your coordinator and the student is covered rather than dropped.</p></div>
+          </div>
+        </div>
+
+        <div class="border-t border-teal/10">
+          <h3>
+            <button type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5" class="group flex w-full items-center justify-between gap-4 py-5 text-left">
+              <span data-i18n="how-do-lessons-actually-happen-and-what" class="font-display text-[1rem] font-bold text-ink transition group-hover:text-teal">How do lessons actually happen, and what do I need?</span>
+              <svg viewBox="0 0 20 20" class="faq-chevron h-5 w-5 shrink-0 text-teal" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+            </button>
+          </h3>
+          <div id="faq-panel-5" class="faq-panel" data-open="false" role="region" aria-labelledby="faq-btn-5">
+            <div><p data-i18n="a-phone-tablet-or-laptop-with-a" class="faq-answer pb-5 pr-8 text-[0.9375rem] leading-relaxed text-muted">A phone, tablet or laptop with a microphone, and an hour you can keep each week. Lessons happen on WhatsApp video call, Zoom or Google Meet, one-to-one or in a small group, at a time the student and tutor agree between them. No software purchase is needed: the free versions are enough.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-teal-deep text-cream">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-12">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="logo-mark logo-mark--footer shrink-0">
+            <svg viewBox="0 0 48 48" class="h-11 w-11" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <path d="M8 37.8 24 12.2l16 25.6" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linejoin="miter" stroke-linecap="butt" />
+          <path d="M8 37.8 24 12.2l16 25.6" fill="none" stroke="#8DB33F" stroke-width="5.8" stroke-linejoin="miter" stroke-linecap="butt" />
+        </svg>
+          </span>
+          <span class="leading-none">
+            <span class="logo-word logo-word--footer block font-display text-lg font-extrabold tracking-tight">AFRA</span>
+            <span data-i18n="afghan-female-remote-academy" class="mt-1 block text-[0.625rem] font-semibold uppercase leading-tight tracking-[0.13em] text-cream/60">Afghan Female Remote Academy</span>
+          </span>
+        </div>
+        <p data-i18n="a-free-safe-online-academy-run-by" class="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-cream/70">A free, safe, online academy run by volunteers. We connect Afghan girls with tutors around the world for one-to-one and small-group learning, and we keep the door open for as long as a student wants to learn.</p>
+      </div>
+
+      <nav data-i18n-aria-label="aria-footer" aria-label="Footer">
+        <h2 data-i18n="quick-links" class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold">Quick links</h2>
+        <ul class="mt-4 space-y-2.5 text-[0.9375rem]">
+          <li><a data-i18n="mission" href="#mission" class="text-cream/75 transition hover:text-cream">Mission</a></li>
+          <li><a data-i18n="subjects" href="#subjects" class="text-cream/75 transition hover:text-cream">Subjects</a></li>
+          <li><a data-i18n="how-it-works-2" href="#how" class="text-cream/75 transition hover:text-cream">How it works</a></li>
+          <li><a data-i18n="founders" href="#founders" class="text-cream/75 transition hover:text-cream">Founders</a></li>
+          <li><a data-i18n="join-us-2" href="#join" class="text-cream/75 transition hover:text-cream">Join us</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 data-i18n="contact" class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold">Contact</h2>
+        <a href="mailto:contact@afra-academy.org" class="mt-4 inline-block break-all text-[0.9375rem] font-medium text-cream transition hover:text-gold">contact@afra-academy.org</a>
+        <p data-i18n="for-students-tutors-and-partners-every-message" class="mt-2 text-[0.8125rem] leading-relaxed text-cream/60">For students, tutors and partners. Every message reaches a person.</p>
+        <p data-i18n="founded-by-anna-maria-and-ahsan" class="mt-6 text-[0.8125rem] leading-relaxed text-cream/60">Founded by Anna, Maria and Ahsan.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-cream/15 pt-6 text-[0.8125rem] text-cream/55 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; <span id="year">2026</span> AFRA, Afghan Female Remote Academy. A non-profit educational initiative.</p>
+      <p>Built and run by volunteers.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.AFRA_I18N = {"fa":{"100-free-and-amp-accessible":"100% رایگان و در دسترس","12-to-14":"12 تا 14 سال","15-to-17":"15 تا 17 سال","18-to-24":"18 تا 24 سال","25-and-over":"25 سال و بالاتر","a-classroom-that-travels-to-the-student":"صنفی که به سراغ شاگرد می‌آید","a-coordinator-reads-it-and-looks-for":"یک هماهنگ‌کننده درخواست شما را می‌خواند و آموزگاری را پیدا می‌کند که با مضمون و سطح شما بسازد.","a-free-safe-online-academy-run-by":"یک اکادمی آنلاین، رایگان و مصون که داوطلبان آن را اداره می‌کنند. ما دختران افغان را با آموزگاران سراسر جهان وصل می‌کنیم تا یک‌به‌یک و در گروه‌های کوچک بیاموزند، و تا هر وقت که شاگرد بخواهد این در را باز نگه می‌داریم.","a-phone-number-for-whatsapp-or-telegram":"شماره واتس‌اپ یا تلگرام، یا یک آدرس ایمیل.","a-phone-tablet-or-laptop-with-a":"یک تلفن، تبلت یا لپ‌تاپ با میکروفون، و یک ساعت در هفته که بتوانید ثابت نگه دارید. درس‌ها از طریق واتس‌اپ، زوم یا گوگل میت برگزار می‌شوند، یک‌به‌یک یا در یک گروه کوچک، در زمانی که شاگرد و آموزگار با هم توافق می‌کنند. لازم نیست هیچ نرم‌افزاری بخرید: نسخه‌های رایگان کافی است.","a-short-call-follows-then-an-interview":"بعد از آن یک تماس کوتاه، سپس مصاحبه و یک جلسه کوتاه درباره حفاظت از شاگردان.","a-short-conversation-an-interview-and-a":"یک گفتگوی کوتاه، یک مصاحبه، و یک جلسه کوتاه درباره حفاظت از شاگردان. هیچ‌کس پیش از این مراحل با شاگرد ملاقات نمی‌کند.","advanced":"پیشرفته","afghan-female-remote-academy":"اکادمی آنلاین دختران افغان","afra-answers-that-with-something-small-and":"افرا به این وضعیت با یک چیز کوچک اما استوار پاسخ می‌دهد: یک درس زنده. یک آموزگار داوطلب در گوشه‌ای از جهان با یک شاگرد در افغانستان از طریق تماس تصویری، تماس صوتی یا پیام گفتگو در تماس می‌شود و مضمونی را که او می‌خواهد بیاموزد، در سطحی که واقعاً در آن است، درس می‌دهد.","afra-connects-afghan-girls-directly-with-volunteer":"افرا دختران افغان را مستقیماً با آموزگاران داوطلب در سراسر جهان وصل می‌کند تا درس‌های ریاضی، انگلیسی و برنامه‌نویسی و اساسات وب را یک‌به‌یک یا در گروه‌های کوچک بیاموزند. بدون هزینه، بدون سفر، و بدون هیچ کوتاهی در مصونیت.","afra-started-with-a-simple-question-between":"افرا با یک سوال ساده میان دوستان آغاز شد: اگر هر یک از ما به یک شاگرد درس بدهیم، امسال چند دختر می‌توانند به یادگیری ادامه دهند؟ این سه نفر هنوز آن را اداره می‌کنند.","age-group":"گروه سنی","ahsan":"احسن","algebra":"جبر","all-subjects":"همه مضامین","always-free":"همیشه رایگان","angles-triangles-circles-and-coordinates-drawn-and":"زاویه‌ها، مثلث‌ها، دایره‌ها و مختصات، گام‌به‌گام رسم و اثبات می‌شوند.","anna":"آنا","any-of-these":"هر کدام","apply-in-two-minutes":"در دو دقیقه درخواست دهید","apply-online":"آنلاین درخواست دهید","arabic":"عربی","are-you-ready-to-have-lessons-via":"آماده هستید درس‌ها را از طریق واتس‌اپ، زوم یا گوگل میت داشته باشید؟","aria-afra-afghan-female-remote-academy-back-to":"افرا، اکادمی آنلاین دختران افغان، بازگشت به بالا","aria-choose-student-registration-or-tutor-application":"انتخاب ثبت‌نام شاگرد یا درخواست آموزگار","aria-filter-subjects":"فیلتر مضامین","aria-footer":"پایین صفحه","aria-how-afra-works-for-students-and-for":"افرا برای شاگردان و برای آموزگاران چگونه کار می‌کند","aria-illustration-of-a-globe-an-open-book":"تصویری از یک کره، یک کتاب باز و برچسب مضامین ریاضی، انگلیسی و برنامه‌نویسی","aria-language":"زبان","aria-mobile":"منوی موبایل","aria-open-menu":"باز کردن منو","aria-primary":"منوی اصلی","aria-switch-to-dark-mode":"رفتن به حالت تاریک","audio-only-if-data-is-short":"فقط صدا، اگر انترنت کم باشد","basic-arithmetic":"حساب ابتدایی","become-a-tutor":"آموزگار شوید","beginner":"مبتدی","borderless-education":"آموزش بی‌مرز","calculus":"حساب دیفرانسیل و انتگرال","choose-as-many-as-you-like-one":"هر چند تا که می‌خواهید انتخاب کنید. یکی برای شروع کافی است.","city-or-region":"شهر یا ولایت","co-founder":"بنیان‌گذار","coding":"کوډینګ","coding-and-amp-web-development":"برنامه‌نویسی و توسعه وب","coding-and-amp-web-development-basics":"برنامه‌نویسی و اساسات توسعه وب","community-and-amp-academic-partnerships":"جامعه و همکاری‌های علمی","contact":"تماس","country-and-time-zone":"کشور و منطقه زمانی","curriculum-and-amp-tutor-coordination":"نصاب و هماهنگی آموزگاران","dari":"دری","do-you-have-serious-internet-problems":"آیا مشکل جدی انترنت دارید؟","do-you-want-a-female-teacher-a":"آموزگار زن می‌خواهید، آموزگار مرد، یا فرقی نمی‌کند؟","elementary":"ابتدایی","email":"ایمیل","empowering-afghan-girls-through":"توانمندسازی دختران افغان از راه","english":"انگلیسی","enroll-as-a-student":"به عنوان شاگرد ثبت‌نام کنید","equations-functions-and-graphs-taught-with-worked":"معادله‌ها، توابع و نمودارها، با مثال‌های حل‌شده که می‌تواند نگه دارد.","every-lesson-tutor-and-learning-material-at":"هر درس، آموزگار و مواد آموزشی در افرا رایگان است. نه شهریه، نه خریدن وسایل، نه سفر، و هیچ هزینه‌ای که بعداً بی‌صدا سر برسد.","every-track-starts-where-the-student-actually":"هر بخش از همان جایی شروع می‌شود که شاگرد واقعاً در آن است، نه از جایی که نصاب فرض می‌کند باید باشد. یک مضمون را از پایین انتخاب کنید تا ببینید آموزگاران ما چه چیزی را پوشش می‌دهند.","every-tutor-is-interviewed-before-being-matched":"هر آموزگار پیش از جفت شدن با شاگرد، مصاحبه می‌شود.","female-teacher":"آموزگار زن","fill-in-the-student-form-below-two":"فورم شاگرد را در پایین پر کنید. دو دقیقه، بدون اسناد، بدون هزینه. مضمون، سطح و راه تماس مصون را به ما بگویید.","find-a-tutor":"آموزگار پیدا کنید","flexible-1-on-1-and-amp-group":"درس یک‌به‌یک و گروهی، انعطاف‌پذیر","for-students":"برای شاگردان","for-students-tutors-and-partners-every-message":"برای شاگردان، آموزگاران و همکاران. هر پیام به یک انسان می‌رسد.","for-volunteer-tutors":"برای آموزگاران داوطلب","founded-by-anna-maria-and-ahsan":"بنیان‌گذاری از آنا، ماریا و احسن.","founders":"بنیان‌گذاران","free-and-middot-online-and-middot-for":"رایگان · آنلاین · برای دختران افغان","full-name":"نام کامل","full-name-or-a-nickname":"نام کامل یا یک نام مستعار","geometry":"هندسه","get-matched-with-a-tutor":"با یک آموزگار جفت شوید","google-meet":"گوگل میت","half-an-hour-of-talking-no-grammar":"نیم ساعت گفتگو، بدون تمرین گرامر، برای کسی که هنگام صحبت کردن می‌ترسد.","hours-you-can-give-each-week":"ساعت‌هایی که هر هفته می‌توانید بدهید","how-do-lessons-actually-happen-and-what":"درس‌ها عملاً چگونه برگزار می‌شوند و من به چه چیزی نیاز دارم؟","how-do-you-keep-students-safe-and":"چگونه شاگردان را مصون و خصوصی نگه می‌دارید؟","how-it-works":"چگونه کار می‌کند","how-it-works-2":"چگونه کار می‌کند","how-much-time-do-volunteer-tutors-need":"آموزگاران داوطلب چقدر وقت باید بدهند؟","if-your-question-is-not-here-write":"اگر سوال شما اینجا نیست، برای ما بنویسید و یک انسان پاسخ می‌دهد.","intermediate":"متوسط","is-afra-really-free":"آیا افرا واقعاً رایگان است؟","it-doesn-t-matter":"فرقی نمی‌کند","javascript-basics":"اساسات جاوااسکریپت","join-us":"به ما بپیوندید","join-us-2":"به ما بپیوندید","keeps-applications-moving-answers-students-directly-and":"وبسایت افرا و ابزارهای پشت آن را می‌سازد و پیش می‌برد، تا شاگردان بتوانند درخواست بدهند و آموزگاران ثبت‌نام کنند، بدون هیچ دشواری.","languages-you-can-teach-in":"زبان‌هایی که می‌توانید با آن درس بدهید","lessons-run-on-whatsapp-video-call-zoom":"درس‌ها از طریق تماس تصویری واتس‌اپ، زوم یا گوگل میت برگزار می‌شوند، یک‌به‌یک یا در یک گروه کوچک. اگر انترنت کم است، به فقط صدا یا پیام صوتی تغییر دهید و ادامه بدهید.","limits-derivatives-and-integrals-for-university-entrance":"حد، مشتق و انتگرال برای ورود به دانشگاه و سال اول دانشگاه.","listening-and-pronunciation":"شنیدن و تلفظ","male-teacher":"آموزگار مرد","maria":"ماریا","mathematics":"ریاضی","maths":"ریاضی","meet-the-founders":"با بنیان‌گذاران آشنا شوید","mission":"هدف ما","my-internet-is-slow-or-my-data":"انترنت من کند است یا بسته محدود دارم. آیا باز هم می‌توانم بیاموزم؟","no-my-internet-is-fine":"نه، انترنت من خوب است","not-sure-where-to-start":"مطمئن نیستید از کجا شروع کنید؟","nothing-is-shared-publicly-and-you-can":"هیچ چیز عمومی نمی‌شود، و هر وقت بخواهید می‌توانید از ما بخواهید اطلاعات شما را حذف کنیم.","number-sense-fractions-decimals-and-percentages-rebuilt":"شناخت اعداد، کسرها، اعشار و فیصدی، از پایه و بدون شرم دوباره ساخته می‌شوند.","once-that-is-done-we-match-you":"بعد از آن شما را با یک شاگرد جفت می‌کنیم و در برنامه‌ریزی اولین درس کمک می‌کنیم.","one-hour-a-week-is-enough-to":"یک ساعت در هفته برای شروع کافی است، و ساعت‌ها را خودتان انتخاب می‌کنید. بیشتر آموزگاران هفته‌ای یک یا دو جلسه درس می‌دهند. اگر مدتی امتحان، کار یا سفر پیش آمد، به هماهنگ‌کننده خود بگویید تا شاگرد رها نشود و پوشش داده شود.","one-hour-is-a-real-contribution-you":"یک ساعت کمک واقعی است. بعداً می‌توانید آن را تغییر دهید.","one-or-two-sentences-is-plenty-this":"یکی دو جمله کافی است. از این برای انتخاب آموزگار شما استفاده می‌کنیم.","one-to-one-and-small-groups":"یک‌به‌یک و گروه‌های کوچک","one-tutor-for-one-student-when-a":"یک آموزگار برای یک شاگرد، وقتی مضمون به تمرکز نیاز دارد، یا یک گروه کوچک وقتی یادگیری با هم بهتر نتیجه می‌دهد. برنامه‌ها با مکتب، کار، قطع برق و منطقه‌های زمانی هماهنگ می‌شوند.","operations-and-amp-student-outreach":"تکنالوژی و وب","other":"دیگر","our-mission":"هدف ما","pashto":"پښتو","ph-e-g-2":"مثلاً 2","ph-e-g-anna-weber":"مثلاً آنا ویبر","ph-e-g-germany-cet-utc-1":"مثلاً آلمان (CET، UTC+1)","ph-e-g-herat":"مثلاً هرات","ph-e-g-laila":"مثلاً لیلا","ph-i-am-a-maths-teacher-in-berlin":"من در برلین آموزگار ریاضی هستم. سه سال است به شاگردان ۱۴ تا ۱۸ ساله درس داده‌ام، بیشتر جبر و هندسه.","ph-i-want-to-pass-my-grade-12":"می‌خواهم امتحان ریاضی صنف دوازدهم را قبول شوم و بعد انجینری بخوانم.","pick-the-subject-that-feels-closest-in":"مضمونی را که به شما نزدیک‌تر است در فورم انتخاب کنید و یک هماهنگ‌کننده کمک می‌کند نقطه شروع درست را پیدا کنید.","pick-the-subject-you-want-to-get":"مضمونی را انتخاب کنید که می‌خواهید در آن بهتر شوید","pre-intermediate":"پیش‌متوسط","preferred-contact-method":"راه تماس ترجیحی","python-basics":"اساسات پایتون","questions":"سوال‌ها","quick-links":"لینک‌های سریع","quick-onboarding-and-amp-verification":"شروع سریع و بررسی","reading-and-writing":"خواندن و نوشتن","safe-and-amp-supportive-environment":"محیط مصون و پشتیبان","secondary-school-has-been-closed-to-most":"مکتب متوسطه از سال ۲۰۲۱ به روی بیشتر دختران افغان بسته شده، و یک سال بعد درهای دانشگاه هم پشت سرشان بسته شد. از یک نسل خواسته می‌شود در همان سنی که کنجکاوی در اوج است، یادگیری را کنار بگذارد.","select-a-method":"یک راه انتخاب کنید","select-your-age-group":"گروه سنی خود را انتخاب کنید","select-your-english-level":"سطح انگلیسی خود را انتخاب کنید","shapes-the-learning-tracks-and-pairs-each":"بخش‌های آموزشی را می‌سازد و هر شاگرد را با داوطلبی جفت می‌کند که مضمون و ساعت‌هایش واقعاً بسازد.","short-bio-and-teaching-experience":"معرفی کوتاه و تجربه تدریس","short-texts-clear-sentences-and-written-answers":"متن‌های کوتاه، جمله‌های روشن و پاسخ‌های نوشتاری، بر اساس موقعیت‌هایی که واقعاً با آن روبه‌رو می‌شود.","showing-all-10-lessons":"نمایش همه ۱۰ درس","skip-to-content":"رفتن به محتوا","slow-audio-repeat-after-me-practice-and":"صوت آهسته، تمرین تکرار بعد از من و جمله‌های روزمره که همان روز می‌تواند به کار ببرد.","so-we-can-match-your-time-zone":"تا بتوانیم منطقه زمانی و زبان شما را هماهنگ کنیم.","sometimes-i-have-problems":"بعضی وقت‌ها مشکل دارم","speaking-and-conversation":"صحبت کردن و گفتگو","start-learning":"شروع یادگیری","step-01":"گام ۰۱","step-02":"گام ۰۲","step-03":"گام ۰۳","student-registration":"ثبت‌نام شاگرد","students-and-tutors-use-the-same-form":"شاگردان و آموزگاران از یک فورم استفاده می‌کنند. طرف خود را انتخاب کنید، آنچه می‌پرسیم پر کنید، و یک انسان واقعی پاسخ می‌دهد.","students-are-known-by-the-name-they":"شاگردان با نامی که خودشان انتخاب می‌کنند شناخته می‌شوند. آموزگاران پیش از دیدار با شاگرد مصاحبه می‌شوند، درس‌ها در همان راهی می‌مانند که شاگرد موافقت کرده، و یک هماهنگ‌کننده یک پیام دورتر است.","students-are-known-by-the-name-they-2":"شاگردان با نامی که خودشان انتخاب می‌کنند شناخته می‌شوند، و ما هرگز عکس، آدرس یا معلومات تماس یک شاگرد را منتشر نمی‌کنیم. هر آموزگار پیش از دیدار با کسی مصاحبه می‌شود. درس‌ها در همان راهی می‌مانند که شاگرد موافقت کرده، در اولین تماس یک هماهنگ‌کننده کاپی می‌شود، و اگر شاگرد بخواهد، پدر، مادر، سرپرست یا خواهر و برادر بزرگ‌تر می‌تواند در هر مرحله همراه باشد.","subjects":"مضامین","subjects-and-amp-learning-tracks":"مضامین و بخش‌های آموزشی","subjects-you-can-teach":"مضامینی که می‌توانید درس بدهید","submit-another-application":"ارسال درخواست دیگر","submit-student-application":"ارسال درخواست شاگرد","submit-tutor-application":"ارسال درخواست آموزگار","submit-your-expertise":"تخصص خود را ارسال کنید","tags-text-colour-and-layout-ending-with":"تگ‌ها، متن، رنگ و چیدمان، با نتیجه یک صفحه که خودش ساخته و می‌تواند نشان دهد.","teach-and-amp-mentor":"درس بدهید و راهنما باشید","telegram":"تلگرام","tell-us-what-you-can-teach-the":"به ما بگویید چه چیزی می‌توانید درس بدهید، به چه زبان‌هایی صحبت می‌کنید و هر هفته چند ساعت می‌توانید بدهید. یک ساعت در هفته واقعاً برای شروع کافی است.","thank-you-for-volunteering":"از داوطلب شدن شما سپاسگزاریم","the-things-people-ask-first":"چیزهایی که بیشتر از همه می‌پرسند","the-three-people-behind-afra":"سه کسی که پشت افرا هستند","there-is-no-campus-to-reach-no":"نه کورسویی برای رسیدن، نه ترانسپورتی برای ترتیب دادن و نه کاغذبازی. اگر شاگرد یک تلفن، یک لپ‌تاپ مشترک یا یک انترنت قرضی برای یک ساعت در هفته داشته باشد، صنف دارد.","this-form-needs-javascript-to-send-your":"این فورم برای ارسال درخواست شما به جاوااسکریپت نیاز دارد. می‌توانید آن را در مرورگر خود فعال کنید، یا مستقیم برای ما ایمیل بزنید","this-is-the-only-name-your-tutor":"این تنها نامی است که آموزگار شما می‌بیند. نام مستعار اشکالی ندارد و اغلب مصون‌تر است.","tutor-application":"درخواست آموزگار","two-ways-in-three-steps-each":"دو راه ورود، هر کدام سه گام","under-12":"زیر ۱۲ سال","upper-intermediate":"بالاتر از متوسط","urdu":"اردو","variables-clicks-and-small-interactions-that-make":"متغیرها، کلیک‌ها و تعامل‌های کوچکی که یک صفحه را زنده می‌کنند.","variables-loops-functions-and-small-scripts-on":"متغیرها، حلقه‌ها، توابع و اسکریپت‌های کوچک، در یک ویرایشگر مناسب موبایل.","volunteer-as-a-tutor":"به عنوان آموزگار داوطلب شوید","we-contact-you-on-the-channel-you":"ما در همان راهی که انتخاب کردید با شما تماس می‌گیریم تا زمان اولین درس را توافق کنیم.","we-look-for-a-volunteer-who-teaches":"داوطلبی را پیدا می‌کنیم که مضمون شما را درس می‌دهد، به زبانی صحبت می‌کند که با آن راحت هستید، و ساعتی دارد که در منطقه‌های زمانی مختلف کار کند.","we-read-your-application-and-come-back":"درخواست شما را می‌خوانیم و در همان راهی که انتخاب کردید به شما پاسخ می‌دهیم.","we-use-these-details-only-to-match":"از این معلومات فقط برای جفت کردن شما با یک آموزگار استفاده می‌کنیم. هیچ چیز منتشر نمی‌شود یا بیرون از افرا شریک نمی‌شود.","we-use-this-to-find-students-whose":"از این استفاده می‌کنیم تا شاگردانی را پیدا کنیم که روزشان با روز شما همپوشانی دارد.","what-do-you-want-to-be-able":"می‌خواهید چه کاری را بتوانید انجام دهید؟","what-is-your-english-level":"سطح انگلیسی شما چیست؟","what-would-you-like-to-study":"می‌خواهید چه چیزی بیاموزید؟","what-you-teach-who-you-have-taught":"چه چیزی درس می‌دهید، پیش‌تر به چه کسانی درس داده‌اید، و درس را چگونه اداره می‌کنید.","whatsapp":"واتس‌اپ","whether-you-are-a-student-looking-for":"خواه شاگردی باشید که آموزگار می‌خواهد، خواه آموزگاری که یک ساعت وقت دارد، راه کوتاه است و یک انسان همراه شما آن را طی می‌کند.","with-the-same-details-and-we-will":"با همان معلومات و ما بقیه را پیش می‌بریم.","works-with-schools-volunteers-and-partners-who":"با مکتب‌ها، داوطلبان و همکارانی کار می‌کند که کمک می‌کنند افرا به شاگردانی برسد که تنها نمی‌توانیم پیدا کنیم.","yes-and-you-are-not-the-only":"بله، و شما تنها نیستید. درس‌ها می‌توانند با دوربین خاموش و فقط صدا در واتس‌اپ، زوم یا گوگل میت برگزار شوند، یا وقتی تماس زنده ممکن نیست به پیام صوتی و اسناد مشترک تغییر کنند. برگه‌ها به شکل فایل‌های کوچک فرستاده می‌شوند نه ویدیو، و این وبسایت برای باز شدن با انترنت ضعیف ساخته شده است.","yes-i-have-serious-problems":"بله، مشکل جدی دارم","yes-students-pay-nothing-and-tutors-are":"بله. شاگردان هیچ پرداختی نمی‌کنند و آموزگاران معاش نمی‌گیرند: افرا کاملاً توسط داوطلبان اداره می‌شود. نه شهریه، نه فیس ثبت‌نام، نه کتابی برای خریدن و هیچ هزینه‌ای که بعداً در جریان ترم پیدا شود.","you-are-matched-with-a-student-who":"شما با شاگردی جفت می‌شوید که به مضمون شما نیاز دارد، مواد و یک پلان پیشنهادی می‌گیرید، و وقتی کاری درست شود یک هماهنگ‌کننده پشت شماست.","your-application-is-in":"درخواست شما ثبت شد","your-first-web-page-html-and-css":"اولین صفحه وب شما: HTML و CSS","your-contact-handle":"راه تماس شما","zoom":"زوم"},"ps":{"100-free-and-amp-accessible":"100% وړیا او د لاسرسي وړ","12-to-14":"له 12 تر 14 کلونو","15-to-17":"له 15 تر 17 کلونو","18-to-24":"له 18 تر 24 کلونو","25-and-over":"25 او پورته","a-classroom-that-travels-to-the-student":"هغه ټولګی چې زده کوونکې ته رسېږي","a-coordinator-reads-it-and-looks-for":"یو همغږی کوونکی ستاسو غوښتنه لولي او هغه ښوونکی لټوي چې ستاسو مضمون او کچې سره سم وي.","a-free-safe-online-academy-run-by":"یوه وړیا، خوندي او آنلاین اکاډمي چې داوطلبان یې چلوي. موږ افغان نجونې له نړۍ په ټولو خواو کې ښوونکو سره نښلوو، تر څو یو له بله او په کوچنیو ډلو کې زده کړه وکړي، او تر هغه چې زده کوونکې وغواړي دا دروازه پرانیستې ساتو.","a-phone-number-for-whatsapp-or-telegram":"د واتس‌اپ یا ټیلیګرام تلیفون نمبر، یا ایمیل پته.","a-phone-tablet-or-laptop-with-a":"یو تلیفون، ټابلیټ یا لپ ټاپ چې مایک ولري، او په اونۍ کې یوه ساعت چې دوام ورکولی شئ. لوستونه د واتس‌اپ، زوم یا ګوګل میټ له لارې کېږي، یو له بله یا په یوه کوچنۍ ډله کې، په هغه وخت چې زده کوونکې او ښوونکی پرې موافق شي. هیڅ سافټویر نه پیرودل کېږي: وړیا نسخې بس دي.","a-short-call-follows-then-an-interview":"بیا لنډه اړیکه، ورپسې مرکه او د ماشومانو د خوندیتوب لنډه پوهاونه.","a-short-conversation-an-interview-and-a":"لنډې خبرې، یوه مرکه، او د ماشومانو د خوندیتوب لنډه پوهاونه. هیچا له دې مخکې له زده کوونکې سره نه ګوري.","advanced":"پرمختللی","afghan-female-remote-academy":"د افغان نجونو آنلاین اکاډمي","afra-answers-that-with-something-small-and":"افرا دې حالت ته په یو کوچني خو کلک ځواب وایي: یو ژوندی لوست. یو داوطلب ښوونکی د نړۍ په یوه گوشه کې له یوې افغانې زده کوونکې سره د ویډیو اړیکې، غږیزې اړیکې یا پیغام له لارې یوځای کېږي او هغه مضمون ورته ورزده کوي چې هغه غواړي، په هغه کچه چې واقعاً پکې ده.","afra-connects-afghan-girls-directly-with-volunteer":"افرا افغان نجونې مستقیم له نړۍ په ټولو خواو کې داوطلب ښوونکو سره نښلوي، تر څو ریاضي، انګلیسي او کوډینګ او د ویب بنسټونه یو له بله یا په کوچنیو ډلو کې زده کړي. بې له لګښت، بې له سفر، او بې له د خوندیتوب په برخه کې کوم سازش.","afra-started-with-a-simple-question-between":"افرا د ملګرو ترمنځ په یوه ساده پوښتنه پیل شوه: که هر یو له موږ یوې زده کوونکې ته لوست ورکړو، سږکال به څو نجونې زده کړې ته دوام ورکړي؟ دا درې کسان یې تر اوسه چلوي.","age-group":"عمري ډله","ahsan":"احسن","algebra":"الجبرا","all-subjects":"ټول مضامین","always-free":"همیشه وړیا","angles-triangles-circles-and-coordinates-drawn-and":"زاویې، مثلثونه، دایرې او مختصات، ګام په ګام رسم او ثابتېږي.","anna":"انا","any-of-these":"هر یو یې","apply-in-two-minutes":"په دوو دقیقو کې غوښتنه وکړئ","apply-online":"آنلاین غوښتنه وکړئ","arabic":"عربي","are-you-ready-to-have-lessons-via":"تیار یاست چې لوستونه د واتس‌اپ، زوم یا ګوګل میټ له لارې واخلئ؟","aria-afra-afghan-female-remote-academy-back-to":"افرا، د افغان نجونو آنلاین اکاډمي، بېرته پورته","aria-choose-student-registration-or-tutor-application":"د زده کوونکې ثبت یا د ښوونکي غوښتنلیک غوره کړئ","aria-filter-subjects":"د مضامینو فلټر","aria-footer":"د پاڼې لاندې برخه","aria-how-afra-works-for-students-and-for":"افرا د زده کوونکو او ښوونکو لپاره څنګه کار کوي","aria-illustration-of-a-globe-an-open-book":"د یوې کرې، یوې پرانیستې کتاب او د ریاضي، انګلیسي او کوډینګ د مضامینو نښو انځور","aria-language":"ژبه","aria-mobile":"د موبایل مینو","aria-open-menu":"مینو پرانیستل","aria-primary":"اصلي مینو","aria-switch-to-dark-mode":"تیاره حالت ته تلل","audio-only-if-data-is-short":"یوازې غږ، که انټرنیټ لږ وي","basic-arithmetic":"بنسټیز حساب","become-a-tutor":"ښوونکی شئ","beginner":"پیل کوونکی","borderless-education":"بې پولو زده کړه","calculus":"محاسبه (کالکولس)","choose-as-many-as-you-like-one":"څومره چې وغواړئ غوره کړئ. یو یې د پیل لپاره بس دی.","city-or-region":"ښار یا ولایت","co-founder":"بنسټګر","coding":"کوډینګ","coding-and-amp-web-development":"کوډینګ او ویب پراختیا","coding-and-amp-web-development-basics":"کوډینګ او د ویب پراختیا بنسټونه","community-and-amp-academic-partnerships":"ټولنه او علمي همکارۍ","contact":"اړیکه","country-and-time-zone":"هېواد او وخت زون","curriculum-and-amp-tutor-coordination":"نصاب او د ښوونکو همغږي","dari":"دري","do-you-have-serious-internet-problems":"ایا د انټرنیټ جدي ستونزه لرئ؟","do-you-want-a-female-teacher-a":"ښوونکې غواړئ، ښوونکی، که توپیر نه کوي؟","elementary":"ابتدایي","email":"ایمیل","empowering-afghan-girls-through":"د افغان نجونو پیاوړتیا د","english":"انګلیسي","enroll-as-a-student":"د زده کوونکې په توګه ثبت شئ","equations-functions-and-graphs-taught-with-worked":"معادلې، فункشنونه او ګرافونه، د حل شویو مثالونو سره چې هغه یې ساتلی شي.","every-lesson-tutor-and-learning-material-at":"په افرا کې هر لوست، هر ښوونکی او د زده کړې مواد وړیا دي. نه فیس، نه د وسایلو پیرود، نه سفر، او نه کوم لګښت چې وروسته په خاموشۍ راښکاره شي.","every-track-starts-where-the-student-actually":"هره برخه له هغه ځایه پیلېږي چې زده کوونکې واقعاً پکې ده، نه له هغه ځایه چې نصاب فکر کوي باید وي. لاندې یو مضمون غوره کړئ چې وګورئ زموږ ښوونکي څه پوښي.","every-tutor-is-interviewed-before-being-matched":"هر ښوونکی له زده کوونکې سره له نښلولو مخکې مرکه کېږي.","female-teacher":"ښوونکې","fill-in-the-student-form-below-two":"لاندې د زده کوونکې فورم ډک کړئ. دوه دقیقې، بې اسنادو، بې لګښت. موږ ته مضمون، کچه او د خوندي اړیکې لاره ووایاست.","find-a-tutor":"ښوونکی ومومئ","flexible-1-on-1-and-amp-group":"انعطاف منونکې یو له بله او ډله ییزه زده کړه","for-students":"زده کوونکو لپاره","for-students-tutors-and-partners-every-message":"زده کوونکو، ښوونکو او همکارانو لپاره. هر پیغام یو انسان ته رسېږي.","for-volunteer-tutors":"داوطلب ښوونکو لپاره","founded-by-anna-maria-and-ahsan":"د انا، ماریا او احسن له خوا جوړه شوې.","founders":"بنسټګر","free-and-middot-online-and-middot-for":"وړیا · آنلاین · د افغان نجونو لپاره","full-name":"بشپړ نوم","full-name-or-a-nickname":"بشپړ نوم یا یو لنډ نوم","geometry":"جیومیټري","get-matched-with-a-tutor":"له یو ښوونکي سره ونښلئ","google-meet":"ګوګل میټ","half-an-hour-of-talking-no-grammar":"نیم ساعت خبرې، بې د ګرامر تمرین، د هغې لپاره چې د خبرو پر مهال ډارېږي.","hours-you-can-give-each-week":"هغه ساعتونه چې هره اونۍ یې ورکولی شئ","how-do-lessons-actually-happen-and-what":"لوستونه واقعاً څنګه کېږي او زه څه ته اړتیا لرم؟","how-do-you-keep-students-safe-and":"زده کوونکې څنګه خوندي او خصوصي ساتئ؟","how-it-works":"څنګه کار کوي","how-it-works-2":"څنګه کار کوي","how-much-time-do-volunteer-tutors-need":"داوطلب ښوونکي څومره وخت ورکوي؟","if-your-question-is-not-here-write":"که ستاسو پوښتنه دلته نه وي، موږ ته ولیکئ او یو انسان به ځواب درکړي.","intermediate":"منځنی","is-afra-really-free":"ایا افرا واقعاً وړیا ده؟","it-doesn-t-matter":"توپیر نه کوي","javascript-basics":"د جاوا سکریپټ بنسټونه","join-us":"زموږ سره یوځای شئ","join-us-2":"زموږ سره یوځای شئ","keeps-applications-moving-answers-students-directly-and":"د افرا وېبسایټ او هغه وسایل چې تر شا یې دي جوړوي او چلوي، تر څو زده کوونکې غوښتنه وکړای شي او ښوونکي ثبت شي، بې له کوم خنډ.","languages-you-can-teach-in":"هغه ژبې چې پرې درس ورکولی شئ","lessons-run-on-whatsapp-video-call-zoom":"لوستونه د واتس‌اپ ویډیو اړیکې، زوم یا ګوګل میټ له لارې کېږي، یو له بله یا په یوه کوچنۍ ډله کې. که انټرنیټ لږ وي، یوازې غږ یا غږیز پیغام ته واوړئ او دوام ورکړئ.","limits-derivatives-and-integrals-for-university-entrance":"حد، مشتق او انتګرال د پوهنتون د ننوتلو او لومړي کال لپاره.","listening-and-pronunciation":"اورېدل او تلفظ","male-teacher":"ښوونکی","maria":"ماریا","mathematics":"ریاضي","maths":"ریاضي","meet-the-founders":"له بنسټګرو سره وګورئ","mission":"زموږ هدف","my-internet-is-slow-or-my-data":"زما انټرنیټ ورو دی یا ډیټا مې محدوده ده. ایا بیا هم زده کړه کولی شم؟","no-my-internet-is-fine":"نه، زما انټرنیټ ښه دی","not-sure-where-to-start":"ډاډه نه یاست چې له کومه ځایه پیل کړئ؟","nothing-is-shared-publicly-and-you-can":"هیڅ شی عام نه کېږي، او هر وخت چې وغواړئ، کولی شئ له موږ وغواړئ چې ستاسو معلومات حذف کړو.","number-sense-fractions-decimals-and-percentages-rebuilt":"د عددونو پوهه، کسرونه، اعشاریې او فیصدۍ، له بنسټه او بې شرمۍ بیا جوړېږي.","once-that-is-done-we-match-you":"له هغې وروسته تاسو له یوې زده کوونکې سره نښلوو او د لومړي لوست په پلان کې مرسته کوو.","one-hour-a-week-is-enough-to":"په اونۍ یوه ساعت د پیل لپاره بس دی، او ساعتونه تاسو ټاکئ. ډېری ښوونکي په اونۍ یو یا دوه لوستونه ورکوي. که یوه موده ازموینه، کار یا سفر مانع شو، خپل همغږی کوونکي ته ووایاست، تر څو زده کوونکې پرې نه ښودل شي.","one-hour-is-a-real-contribution-you":"یوه ساعت ریښتینې مرسته ده. وروسته یې بدلولی شئ.","one-or-two-sentences-is-plenty-this":"یوه یا دوه جملې بس دي. له دې څخه ستاسو ښوونکی ټاکو.","one-to-one-and-small-groups":"یو له بله او کوچنۍ ډلې","one-tutor-for-one-student-when-a":"یو ښوونکی یوې زده کوونکې ته، کله چې مضمون ته پاملرنه وي، یا یوه کوچنۍ ډله کله چې یوځای زده کړه ښه وي. مهالویشونه له مکتب، کار، د بریښنا قطعې او وخت زونونو سره سمون خوري.","operations-and-amp-student-outreach":"ټکنالوژي او ویب","other":"نور","our-mission":"زموږ هدف","pashto":"پښتو","ph-e-g-2":"لکه 2","ph-e-g-anna-weber":"لکه انا ویبر","ph-e-g-germany-cet-utc-1":"لکه آلمان (CET، UTC+1)","ph-e-g-herat":"لکه هرات","ph-e-g-laila":"لکه لیلا","ph-i-am-a-maths-teacher-in-berlin":"زه په برلین کې د ریاضي ښوونکی یم. درې کاله مې ۱۴ تر ۱۸ کلونو زده کوونکو ته درس ورکړی، ډېری الجبرا او جیومیټري.","ph-i-want-to-pass-my-grade-12":"زه غواړم د دوولسم ټولګي د ریاضي ازموینه پاس کړم او بیا انجینري ووایم.","pick-the-subject-that-feels-closest-in":"هغه مضمون چې تاسو ته نږدې دی په فورم کې غوره کړئ، او یو همغږی کوونکی به د سم پیل ټکي په موندلو کې مرسته وکړي.","pick-the-subject-you-want-to-get":"هغه مضمون غوره کړئ چې غواړئ پکې ښه شئ","pre-intermediate":"له منځني مخکې","preferred-contact-method":"د اړیکې غوره لاره","python-basics":"د پایتون بنسټونه","questions":"پوښتنې","quick-links":"چټکې لینکونه","quick-onboarding-and-amp-verification":"چټک پیل او کتنه","reading-and-writing":"لوستل او لیکل","safe-and-amp-supportive-environment":"خوندي او ملاتړ کوونکې چاپېریال","secondary-school-has-been-closed-to-most":"د ۲۰۲۱ کال راهیسې منځنی مکتب د ډېرو افغان نجونو لپاره تړل شوی، او یو کال وروسته د پوهنتون دروازې هم د دوی شاته وتړل شوې. له یوې نسل څخه غوښتل کېږي چې په هغه عمر کې چې پوښتل غوره وي، زده کړه پرېږدي.","select-a-method":"یوه لاره غوره کړئ","select-your-age-group":"خپله عمري ډله غوره کړئ","select-your-english-level":"خپله د انګلیسي کچه غوره کړئ","shapes-the-learning-tracks-and-pairs-each":"د زده کړې برخې جوړوي او هره زده کوونکې له هغه داوطلب سره نښلوي چې مضمون او ساعتونه یې واقعاً سم وي.","short-bio-and-teaching-experience":"لنډ معرفي او د تدریس تجربه","short-texts-clear-sentences-and-written-answers":"لنډ متنونه، روښانه جملې او لیکلي ځوابونه، د هغو حالاتو پر بنسټ چې واقعاً ورسره مخ کېږي.","showing-all-10-lessons":"ټول ۱۰ لوستونه ښودل کېږي","skip-to-content":"منځپانګې ته تلل","slow-audio-repeat-after-me-practice-and":"ورو غږ، زما وروسته تکرار تمرین او هغه ورځنی جملې چې هغه ورځ کارولی شي.","so-we-can-match-your-time-zone":"تر څو ستاسو وخت زون او ژبه سره سمون کړو.","sometimes-i-have-problems":"ځینې وختونه ستونزه لرم","speaking-and-conversation":"خبرې کول او مکالمې","start-learning":"زده کړه پیل کړئ","step-01":"ګام ۰۱","step-02":"ګام ۰۲","step-03":"ګام ۰۳","student-registration":"د زده کوونکې ثبت","students-and-tutors-use-the-same-form":"زده کوونکې او ښوونکي یو فورم کاروي. خپل اړخ غوره کړئ، هغه څه ډک کړئ چې پوښتنه کوو، او یو ریښتینی انسان ځواب درکوي.","students-are-known-by-the-name-they":"زده کوونکې په هغه نوم پېژندل کېږي چې خپله ټاکي. ښوونکي له زده کوونکې سره له ګورېدو مخکې مرکه کېږي، لوستونه په هغه لاره کې وي چې زده کوونکې منلې ده، او یو همغږی کوونکی یوازې یو پیغام لرې دی.","students-are-known-by-the-name-they-2":"زده کوونکې په هغه نوم پېژندل کېږي چې خپله ټاکي، او موږ هېڅکله د زده کوونکې عکس، پته یا د اړیکې معلومات نه خپروو. هر ښوونکی له چا سره له ګورېدو مخکې مرکه کېږي. لوستونه په هغه لاره کې وي چې زده کوونکې منلې ده، په لومړۍ اړیکه کې یو همغږی کوونکی کاپي کېږي، او که زده کوونکې وغواړي، پلار، مور، سرپرست یا مشر ورور او خور یې په هر ګام کې مل کېدای شي.","subjects":"مضامین","subjects-and-amp-learning-tracks":"مضامین او د زده کړې برخې","subjects-you-can-teach":"هغه مضامین چې درس یې ورکولی شئ","submit-another-application":"بله غوښتنه ولېږئ","submit-student-application":"د زده کوونکې غوښتنه ولېږئ","submit-tutor-application":"د ښوونکي غوښتنلیک ولېږئ","submit-your-expertise":"خپله تخصص ولېږئ","tags-text-colour-and-layout-ending-with":"ټاګونه، متن، رنګ او ترتیب، چې پایله یې یوه پاڼه ده چې خپله جوړه کړې او ښودلی شي.","teach-and-amp-mentor":"درس ورکړئ او لارښوونه وکړئ","telegram":"ټیلیګرام","tell-us-what-you-can-teach-the":"موږ ته ووایاست چې څه درس ورکولی شئ، په کومو ژبو خبرې کوئ او په اونۍ کې څو ساعته ورکولی شئ. په اونۍ یوه ساعت واقعاً د پیل لپاره بس دی.","thank-you-for-volunteering":"ستاسو د داوطلبۍ مننه","the-things-people-ask-first":"هغه څه چې خلک لومړی پوښتنه کوي","the-three-people-behind-afra":"هغه درې کسان چې د افرا شاته دي","there-is-no-campus-to-reach-no":"نه کورس چې ورته ورسیږو، نه ترانسپورت چې ترتیب کړو او نه کاغذونه. که زده کوونکې یو تلیفون، یو شریک لپ ټاپ یا یو پور شوی انټرنیټ د اونۍ یوه ساعت لپاره ولري، ټولګی لري.","this-form-needs-javascript-to-send-your":"دا فورم ستاسو د غوښتنې لېږلو لپاره جاوا سکریپټ ته اړتیا لري. کولی شئ په خپل براوزر کې یې فعال کړئ، یا مستقیم موږ ته ایمیل وکړئ","this-is-the-only-name-your-tutor":"دا یوازینی نوم دی چې ستاسو ښوونکی یې ویني. لنډ نوم عیب نه لري او ډېری وخت خوندي وي.","tutor-application":"د ښوونکي غوښتنلیک","two-ways-in-three-steps-each":"دوه لارې، هر یوه درې ګامه","under-12":"له ۱۲ کلونو کم","upper-intermediate":"له منځني پورته","urdu":"اردو","variables-clicks-and-small-interactions-that-make":"متغیرونه، کلیکونه او کوچنۍ تعاملونه چې یوه پاڼه ژوندې کوي.","variables-loops-functions-and-small-scripts-on":"متغیرونه، حلقې، فункشنونه او کوچني سکریپټونه، په موبایل ته مناسبه ایډیټر کې.","volunteer-as-a-tutor":"د داوطلب ښوونکي په توګه ګډون وکړئ","we-contact-you-on-the-channel-you":"موږ په هغه لاره چې تاسو غوره کړې ده له تاسو سره اړیکه نیسو، تر څو د لومړي لوست وخت سره سم کړو.","we-look-for-a-volunteer-who-teaches":"یو داوطلب لټوو چې ستاسو مضمون درس ورکوي، په هغه ژبه خبرې کوي چې تاسو پرې آرام یاست، او یو ساعت لري چې په بېلابېلو وخت زونونو کې کار وکړي.","we-read-your-application-and-come-back":"ستاسو غوښتنه لولو او په هغه لاره چې تاسو غوره کړې ده ځواب درکوو.","we-use-these-details-only-to-match":"دا معلومات یوازې ستاسو له یو ښوونکي سره د نښلولو لپاره کاروو. هیڅ شی نه خپرېږي او نه له افرا بهر شریکېږي.","we-use-this-to-find-students-whose":"له دې څخه هغه زده کوونکې مومو چې د دوی ورځ ستاسو له ورځې سره سمون خوري.","what-do-you-want-to-be-able":"غواړئ څه کار کولی شئ؟","what-is-your-english-level":"ستاسو د انګلیسي کچه څه ده؟","what-would-you-like-to-study":"غواړئ څه زده کړئ؟","what-you-teach-who-you-have-taught":"څه درس ورکوئ، چا ته مو مخکې درس ورکړی، او لوست څنګه چلوئ.","whatsapp":"واټساپ","whether-you-are-a-student-looking-for":"که زده کوونکې یاست چې ښوونکی غواړي، که ښوونکی یاست چې یو ساعت لري، لاره لنډه ده او یو انسان ستاسو سره ځي.","with-the-same-details-and-we-will":"د همدغو معلوماتو سره، او موږ نور کار پیش ځو.","works-with-schools-volunteers-and-partners-who":"له مکتبونو، داوطلبانو او همکارانو سره کار کوي چې افرا سره مرسته کوي هغو زده کوونکو ته ورسیږي چې یوازې نه شو موندلی.","yes-and-you-are-not-the-only":"هو، او تاسو یوازې نه یاست. لوستونه کولی شي د بندې کامرې سره یوازې غږ په واتس‌اپ، زوم یا ګوګل میټ کې وشي، یا کله چې ژوندې اړیکه نه شي کېدای، غږیز پیغام او شریک اسنادو ته واوړي. پاڼې د وړو فایلونو په بڼه لېږل کېږي نه ویډیو، او دا وېبسایټ د کمزوري انټرنیټ لپاره جوړ شوی.","yes-i-have-serious-problems":"هو، جدي ستونزه لرم","yes-students-pay-nothing-and-tutors-are":"هو. زده کوونکې هیڅ نه ورکوي او ښوونکو ته معاش نه ورکول کېږي: افرا په بشپړه توګه د داوطلبانو له خوا چلېږي. نه فیس، نه د ثبت فیس، نه کتاب چې وپیرودل شي او نه کوم لګښت چې وروسته راښکاره شي.","you-are-matched-with-a-student-who":"تاسو له هغې زده کوونکې سره نښلول کېږئ چې ستاسو مضمون ته اړتیا لري، مواد او یو وړاندیز شوی پلان ترلاسه کوئ، او کله چې یو څه سمون غواړي، یو همغږی کوونکی ستاسو شاته دی.","your-application-is-in":"ستاسو غوښتنه ثبت شوه","your-first-web-page-html-and-css":"ستاسو لومړۍ ویب پاڼه: HTML او CSS","your-contact-handle":"ستاسو د اړیکې لاره","zoom":"زوم"}};
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ==================================================================
+     WHERE APPLICATIONS GO
+     ------------------------------------------------------------------
+     Both forms post to a Google Apps Script web app (the project named
+     "AFRA form endpoint" in the AFRA Google account). It adds one row to
+     the "AFRA Applications" sheet and emails the details.
+
+     Apps Script sends no CORS headers, so this goes out as a simple
+     cross-origin POST with an opaque response: the browser cannot read
+     the reply. The confirmation shows once the request has gone out;
+     the sheet is the record of what actually arrived.
+     ================================================================== */
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwiZzH9n8mMmmr0hnmB7wMcs85kttOJaEsuJC77y7f3ymeCMpAAn_2En3YXotjULY2J/exec';
+
+  function postApplication(payload) {
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload)
+    }).catch(function () {
+      return postThroughForm(JSON.stringify(payload));
+    });
+  }
+
+  function postThroughForm(body) {
+    var frame = document.getElementById('afra-sink');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.id = 'afra-sink';
+      frame.name = 'afra-sink';
+      frame.style.display = 'none';
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('tabindex', '-1');
+      document.body.appendChild(frame);
+    }
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = ENDPOINT;
+    form.target = 'afra-sink';
+    form.style.display = 'none';
+    var field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = 'payload';
+    field.value = body;
+    form.appendChild(field);
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
+    return Promise.resolve();
+  }
+
+  /* ---------- Strings the page builds at runtime ---------- */
+  var STR = {
+    en: {
+      menu_open: 'Open menu', menu_close: 'Close menu',
+      theme_dark: 'Switch to dark mode', theme_light: 'Switch to light mode',
+      count_all: 'Showing all {n} lessons',
+      count_one: 'Showing {n} {subject} lessons',
+      subj_math: 'mathematics', subj_english: 'English', subj_code: 'coding and web development',
+      err_check: 'Please check the highlighted answers above.',
+      sending: 'Sending your application\u2026',
+      send_fail: 'We could not send that just now. Please try again, or email contact@afra-academy.org.',
+      label_email: 'Your email address ', label_number: 'Your {m} number ', label_handle: 'Your contact handle ',
+      hint_email: 'We reply from contact@afra-academy.org, so check that inbox.',
+      hint_number: 'Include the country code, for example +93 70 000 0000.',
+      hint_handle: 'A phone number for WhatsApp or Telegram, or an email address.',
+      ph_email: 'you@example.com', ph_number: '+93 70 000 0000', ph_handle: '+93 ...',
+      err_name: 'Tell us what to call you.', err_name_short: 'That name looks too short.',
+      err_age: 'Choose your age group.',
+      err_city: 'Tell us your city or region.', err_city_short: 'That looks too short.',
+      err_subjects: 'Choose at least one subject you want to learn.',
+      err_level: 'Tell us your English level.',
+      err_teacher: 'Choose a female teacher, a male teacher, or that it does not matter.',
+      err_internet: 'Tell us how your internet usually is.',
+      err_platform: 'Choose WhatsApp, Zoom, Google Meet, or any of these.',
+      err_method: 'Choose how we should contact you.',
+      err_handle: 'Add the handle we should use to reach you.',
+      err_email_bad: 'That does not look like an email address.',
+      err_phone_bad: 'Add a full phone number with the country code.',
+      err_goals: 'Tell us what you want to learn, even in one sentence.',
+      err_goals_short: 'A few more words will help us choose your tutor.',
+      err_tname: 'Tell us your name.', err_tname_short: 'That name looks too short.',
+      err_country: 'Tell us your country and time zone.',
+      err_country_short: 'Add the country and time zone, for example "Germany (CET)".',
+      err_tlangs: 'Choose at least one language you can teach in.',
+      err_hours_empty: 'Tell us how many hours a week you can give.',
+      err_hours_range: 'Give a number of hours between 1 and 40.',
+      err_hours_big: 'That is more than 40 hours a week. Please give a realistic number.',
+      err_bio: 'A short bio helps us place you well.',
+      err_bio_short: 'A couple of sentences about your teaching would help.',
+      confirm_student: 'Thank you, {name}. Your application for {subjects} is with us, and we will contact you on {method} at {handle}.',
+      confirm_tutor: 'Thank you, {name}. Your offer to teach {subjects} is with us, and we will write to you on {method} at {handle}.',
+      m_whatsapp: 'WhatsApp', m_telegram: 'Telegram', m_email: 'Email',
+      s_math: 'Mathematics', s_english: 'English', s_code: 'Coding & web development basics'
+    },
+    fa: {
+      m_email: "ایمیل",
+      s_math: "ریاضی",
+      s_english: "انگلیسی",
+      s_code: "برنامه‌نویسی و اساسات توسعه وب", "menu_open": "باز کردن منو", "menu_close": "بستن منو", "theme_dark": "رفتن به حالت تاریک", "theme_light": "رفتن به حالت روشن", "count_all": "نمایش همه {n} درس", "count_one": "نمایش {n} درس {subject}", "subj_math": "ریاضی", "subj_english": "انگلیسی", "subj_code": "برنامه‌نویسی و توسعه وب", "err_check": "لطفاً پاسخ‌های مشخص‌شده در بالا را بررسی کنید.", "sending": "در حال ارسال درخواست شما…", "send_fail": "همین حالا نتوانستیم ارسال کنیم. لطفاً دوباره تلاش کنید یا به contact@afra-academy.org ایمیل بزنید.", "label_email": "آدرس ایمیل شما ", "label_number": "شماره {m} شما ", "label_handle": "راه تماس شما ", "hint_email": "ما از contact@afra-academy.org پاسخ می‌دهیم، پس آن صندوق را ببینید.", "hint_number": "کد کشور را بنویسید، مثلاً +93 70 000 0000.", "hint_handle": "شماره واتس‌اپ یا تلگرام، یا یک آدرس ایمیل.", "ph_email": "you@example.com", "ph_number": "+93 70 000 0000", "ph_handle": "+93 ...", "err_name": "بگویید شما را چه صدا کنیم.", "err_name_short": "این نام خیلی کوتاه است.", "err_age": "گروه سنی خود را انتخاب کنید.", "err_city": "شهر یا ولایت خود را بنویسید.", "err_city_short": "این خیلی کوتاه است.", "err_subjects": "حداقل یک مضمون را انتخاب کنید که می‌خواهید بیاموزید.", "err_level": "سطح انگلیسی خود را بگویید.", "err_teacher": "آموزگار زن، آموزگار مرد، یا اینکه فرقی نمی‌کند را انتخاب کنید.", "err_internet": "بگویید انترنت شما معمولاً چگونه است.", "err_platform": "واتس‌اپ، زوم، گوگل میت یا هر کدام را انتخاب کنید.", "err_method": "انتخاب کنید چگونه با شما تماس بگیریم.", "err_handle": "راهی را که باید با آن به شما برسیم بنویسید.", "err_email_bad": "این شبیه یک آدرس ایمیل نیست.", "err_phone_bad": "شماره کامل تلفن را با کد کشور بنویسید.", "err_goals": "بگویید چه می‌خواهید بیاموزید، حتی در یک جمله.", "err_goals_short": "چند کلمه بیشتر کمک می‌کند آموزگار مناسب را انتخاب کنیم.", "err_tname": "نام خود را بگویید.", "err_tname_short": "این نام خیلی کوتاه است.", "err_country": "کشور و منطقه زمانی خود را بگویید.", "err_country_short": "کشور و منطقه زمانی را بنویسید، مثلاً «آلمان (CET)».", "err_tlangs": "حداقل یک زبان را انتخاب کنید که می‌توانید با آن درس بدهید.", "err_hours_empty": "بگویید هر هفته چند ساعت می‌توانید بدهید.", "err_hours_range": "عددی بین ۱ و ۴۰ بنویسید.", "err_hours_big": "این بیش از ۴۰ ساعت در هفته است. لطفاً عددی واقعی بدهید.", "err_bio": "یک معرفی کوتاه کمک می‌کند شما را درست جای دهیم.", "err_bio_short": "یکی دو جمله درباره تدریس شما کمک می‌کند.", "confirm_student": "سپاس، {name}. درخواست شما برای {subjects} نزد ما ثبت شد و از راه {method} با {handle} با شما تماس می‌گیریم.", "confirm_tutor": "سپاس، {name}. پیشنهاد شما برای درس دادن {subjects} نزد ما ثبت شد و از راه {method} با {handle} برای شما می‌نویسیم.", "m_whatsapp": "واتس‌اپ", "m_telegram": "تلگرام" },
+    ps: {
+      m_email: "ایمیل",
+      s_math: "ریاضي",
+      s_english: "انګلیسي",
+      s_code: "کوډینګ او د ویب بنسټونه", "menu_open": "مینو پرانیستل", "menu_close": "مینو تړل", "theme_dark": "تیاره حالت ته تلل", "theme_light": "روښانه حالت ته تلل", "count_all": "ټول {n} لوستونه ښودل کېږي", "count_one": "{n} د {subject} لوستونه ښودل کېږي", "subj_math": "ریاضي", "subj_english": "انګلیسي", "subj_code": "کوډینګ او ویب پراختیا", "err_check": "مهرباني وکړئ پورته په نښه شوي ځوابونه وګورئ.", "sending": "ستاسو غوښتنه لېږل کېږي…", "send_fail": "همدا اوس یې ولېږلو نه شو. مهرباني وکړئ بیا هڅه وکړئ یا contact@afra-academy.org ته ایمیل وکړئ.", "label_email": "ستاسو ایمیل پته ", "label_number": "ستاسو د {m} نمبر ", "label_handle": "ستاسو د اړیکې لاره ", "hint_email": "موږ له contact@afra-academy.org څخه ځواب ورکوو، نو هغه انباکس وګورئ.", "hint_number": "د هېواد کوډ ولیکئ، لکه +93 70 000 0000.", "hint_handle": "د واتس‌اپ یا ټیلیګرام نمبر، یا ایمیل پته.", "ph_email": "you@example.com", "ph_number": "+93 70 000 0000", "ph_handle": "+93 ...", "err_name": "ووایاست چې تاسو څنګه وبولو.", "err_name_short": "دا نوم ډېر لنډ دی.", "err_age": "خپله عمري ډله غوره کړئ.", "err_city": "خپل ښار یا ولایت ولیکئ.", "err_city_short": "دا ډېر لنډ دی.", "err_subjects": "لږ تر لږه یو مضمون غوره کړئ چې غواړئ یې زده کړئ.", "err_level": "خپله د انګلیسي کچه ووایاست.", "err_teacher": "ښوونکې، ښوونکی، یا دا چې توپیر نه کوي غوره کړئ.", "err_internet": "ووایاست چې ستاسو انټرنیټ معمولاً څنګه دی.", "err_platform": "واټساپ، زوم، ګوګل میټ یا هر یو یې غوره کړئ.", "err_method": "غوره کړئ چې څنګه له تاسو سره اړیکه ونیسو.", "err_handle": "هغه لاره ولیکئ چې باید پرې تاسو ته ورسیږو.", "err_email_bad": "دا د ایمیل پتې په څېر نه ښکاري.", "err_phone_bad": "بشپړ تلیفون نمبر د هېواد کوډ سره ولیکئ.", "err_goals": "ووایاست چې څه زده کول غواړئ، که یوازې یوه جمله وي.", "err_goals_short": "څو نورې کلمې به د سم ښوونکي په ټاکلو کې مرسته وکړي.", "err_tname": "خپل نوم ووایاست.", "err_tname_short": "دا نوم ډېر لنډ دی.", "err_country": "خپل هېواد او وخت زون ووایاست.", "err_country_short": "هېواد او وخت زون ولیکئ، لکه «آلمان (CET)».", "err_tlangs": "لږ تر لږه یوه ژبه غوره کړئ چې پرې درس ورکولی شئ.", "err_hours_empty": "ووایاست چې په اونۍ کې څو ساعته ورکولی شئ.", "err_hours_range": "له ۱ تر ۴۰ پورې یو عدد ولیکئ.", "err_hours_big": "دا له ۴۰ ساعتونو ډېر دی. مهرباني وکړئ واقعي عدد ورکړئ.", "err_bio": "لنډه معرفي مرسته کوي چې تاسو سم ځای کې ونیسو.", "err_bio_short": "د تدریس په اړه یوه یا دوه جملې به مرسته وکړي.", "confirm_student": "مننه، {name}. ستاسو غوښتنه د {subjects} لپاره زموږ سره ثبت شوه او د {method} له لارې پر {handle} له تاسو سره اړیکه نیسو.", "confirm_tutor": "مننه، {name}. ستاسو وړاندیز د {subjects} د درس ورکولو لپاره زموږ سره ثبت شو او د {method} له لارې پر {handle} لیکو.", "m_whatsapp": "واټساپ", "m_telegram": "ټیلیګرام" }
+  };
+
+  var $ = function (selector, root) { return (root || document).querySelector(selector); };
+  var $$ = function (selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); };
+
+  var lang = document.documentElement.getAttribute('data-lang') || 'en';
+  if (lang !== 'fa' && lang !== 'ps') { lang = 'en'; }
+
+  function t(key, vars) {
+    var table = STR[lang] || STR.en;
+    var text = table[key] || STR.en[key] || '';
+    if (vars) {
+      Object.keys(vars).forEach(function (name) {
+        text = text.replace(new RegExp('\\{' + name + '\\}', 'g'), vars[name]);
+      });
+    }
+    return text;
+  }
+
+  /* ---------- Theme ---------- */
+  var root = document.documentElement;
+  function currentTheme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function paintThemeButtons() {
+    var dark = currentTheme() === 'dark';
+    $$('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.setAttribute('aria-label', dark ? t('theme_light') : t('theme_dark'));
+    });
+  }
+  function setTheme(theme, remember) {
+    root.setAttribute('data-theme', theme);
+    if (remember) { try { localStorage.setItem('afra-theme', theme); } catch (e) {} }
+    paintThemeButtons();
+  }
+  $$('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); });
+  });
+  if (window.matchMedia) {
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystem = function (event) {
+      var saved = null;
+      try { saved = localStorage.getItem('afra-theme'); } catch (e) {}
+      if (!saved) { setTheme(event.matches ? 'dark' : 'light', false); }
+    };
+    if (media.addEventListener) { media.addEventListener('change', onSystem); }
+    else if (media.addListener) { media.addListener(onSystem); }
+  }
+
+  /* ---------- Language ---------- */
+  var I18N = window.AFRA_I18N || {};
+  var enText = new Map();
+  var enAttr = new Map();
+
+  $$('[data-i18n]').forEach(function (el) { enText.set(el, el.textContent); });
+  $$('[data-i18n-placeholder]').forEach(function (el) {
+    var attrs = enAttr.get(el) || {};
+    attrs.placeholder = el.getAttribute('placeholder') || '';
+    enAttr.set(el, attrs);
+  });
+  $$('[data-i18n-aria-label]').forEach(function (el) {
+    var attrs = enAttr.get(el) || {};
+    attrs['aria-label'] = el.getAttribute('aria-label') || '';
+    enAttr.set(el, attrs);
+  });
+
+  var META = {
+    en: {
+      title: 'AFRA \u2014 Afghan Female Remote Academy',
+      description: 'AFRA is a free, safe, online academy connecting Afghan girls with volunteer tutors worldwide for one-to-one and small-group lessons in mathematics, English, and coding and web development basics.'
+    },
+    fa: {
+      title: 'افرا \u2014 اکادمی آنلاین دختران افغان',
+      description: 'افرا یک اکادمی آنلاین، رایگان و مصون است که دختران افغان را با آموزگاران داوطلب در سراسر جهان وصل می‌کند تا درس‌های ریاضی، انگلیسی و برنامه‌نویسی و وب را یک‌به‌یک یا در گروه‌های کوچک بیاموزند.'
+    },
+    ps: {
+      title: 'افرا \u2014 د افغان نجونو آنلاین اکاډمي',
+      description: 'افرا یوه وړیا، خوندي او آنلاین اکاډمي ده چې افغان نجونې له نړۍ په ټولو خواو کې داوطلب ښوونکو سره نښلوي، تر څو ریاضي، انګلیسي او کوډینګ او ویب زده کړي.'
+    }
+  };
+
+  var fontLoaded = false;
+  function loadRtlFonts() {
+    if (fontLoaded) { return; }
+    fontLoaded = true;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap';
+    document.head.appendChild(link);
+  }
+
+  var LANG_LABEL = { en: 'EN', fa: '\u062f\u0631\u06cc', ps: '\u067e\u069a\u062a\u0648' };
+
+  function paintLangButtons() {
+    $$('[data-lang-btn]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+    });
+    var compact = $('#lang-compact-label');
+    if (compact) { compact.textContent = LANG_LABEL[lang] || 'EN'; }
+  }
+
+  /* ---------- Compact language menu (phones) ---------- */
+  var compactBtn = $('#lang-compact');
+  var compactMenu = $('#lang-compact-menu');
+  function setCompact(open) {
+    if (!compactBtn || !compactMenu) { return; }
+    compactBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    compactMenu.classList.toggle('hidden', !open);
+  }
+  if (compactBtn && compactMenu) {
+    compactBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setCompact(compactBtn.getAttribute('aria-expanded') !== 'true');
+    });
+    $$('[data-lang-btn]', compactMenu).forEach(function (btn) {
+      btn.addEventListener('click', function () { setCompact(false); });
+    });
+    document.addEventListener('click', function (event) {
+      if (!compactMenu.classList.contains('hidden') && !compactMenu.contains(event.target) && event.target !== compactBtn) {
+        setCompact(false);
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { setCompact(false); }
+    });
+  }
+
+  function applyLang(code, remember) {
+    lang = (code === 'fa' || code === 'ps') ? code : 'en';
+    if (remember) { try { localStorage.setItem('afra-lang', lang); } catch (e) {} }
+    root.setAttribute('data-lang', lang);
+    if (lang === 'en') {
+      root.setAttribute('lang', 'en');
+      root.setAttribute('dir', 'ltr');
+    } else {
+      root.setAttribute('lang', lang);
+      root.setAttribute('dir', 'rtl');
+      loadRtlFonts();
+    }
+
+    var table = I18N[lang] || {};
+    $$('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      var value = (lang !== 'en' && table[key]) ? table[key] : enText.get(el);
+      if (value !== undefined && el.textContent !== value) { el.textContent = value; }
+    });
+    $$('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      var base = enAttr.get(el) || {};
+      var value = (lang !== 'en' && table[key]) ? table[key] : base.placeholder;
+      if (value !== undefined) { el.setAttribute('placeholder', value); }
+    });
+    $$('[data-i18n-aria-label]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria-label');
+      var base = enAttr.get(el) || {};
+      var value = (lang !== 'en' && table[key]) ? table[key] : base['aria-label'];
+      if (value !== undefined) { el.setAttribute('aria-label', value); }
+    });
+
+    var meta = META[lang] || META.en;
+    document.title = meta.title;
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) { desc.setAttribute('content', meta.description); }
+
+    paintLangButtons();
+    paintThemeButtons();
+    if (typeof refreshDynamic === 'function') { refreshDynamic(); }
+  }
+
+  $$('[data-lang-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang-btn'), true); });
+  });
+
+  /* ---------- Sticky header shadow ---------- */
+  var header = $('#site-header');
+  var onScroll = function () {
+    if (!header) { return; }
+    if (window.scrollY > 8) { header.classList.add('shadow-card'); }
+    else { header.classList.remove('shadow-card'); }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = $('#menu-btn');
+  var mobileMenu = $('#mobile-menu');
+  var iconOpen = $('#menu-icon-open');
+  var iconClose = $('#menu-icon-close');
+
+  function setMenu(open) {
+    if (!menuBtn) { return; }
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? t('menu_close') : t('menu_open'));
+    mobileMenu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+    $$('.mobile-link').forEach(function (link) {
+      link.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+  }
+
+  /* ---------- Tabs ---------- */
+  function initTabs(tabs, onChange) {
+    function select(tab, moveFocus) {
+      tabs.forEach(function (item) {
+        var active = item === tab;
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+        item.tabIndex = active ? 0 : -1;
+        var panel = document.getElementById(item.getAttribute('aria-controls'));
+        if (panel) { panel.hidden = !active; }
+      });
+      if (moveFocus) { tab.focus(); }
+      if (onChange) { onChange(tab); }
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (event) {
+        var step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) { return; }
+        event.preventDefault();
+        select(tabs[(index + step + tabs.length) % tabs.length], true);
+      });
+    });
+    return select;
+  }
+
+  initTabs([$('#tab-students'), $('#tab-tutors')]);
+  var selectFormTab = initTabs([$('#formtab-student'), $('#formtab-tutor')]);
+
+  $$('[data-join-tab]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      selectFormTab(link.getAttribute('data-join-tab') === 'tutor' ? $('#formtab-tutor') : $('#formtab-student'));
+      setMenu(false);
+    });
+  });
+
+  /* ---------- Subject filter ---------- */
+  var filterButtons = $$('.subject-filter');
+  var courseCards = $$('.course-card');
+  var countEl = $('#subject-count');
+  var currentFilter = 'all';
+  var trackKey = { math: 'subj_math', english: 'subj_english', code: 'subj_code' };
+
+  function paintCount() {
+    if (!countEl) { return; }
+    var shown = 0;
+    courseCards.forEach(function (card) {
+      var matches = currentFilter === 'all' || card.getAttribute('data-track') === currentFilter;
+      card.hidden = !matches;
+      if (matches) { shown += 1; }
+    });
+    if (currentFilter === 'all') {
+      countEl.textContent = t('count_all', { n: shown });
+    } else {
+      countEl.textContent = t('count_one', { n: shown, subject: t(trackKey[currentFilter]) });
+    }
+  }
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      currentFilter = button.getAttribute('data-filter');
+      filterButtons.forEach(function (other) {
+        var active = other === button;
+        other.setAttribute('aria-pressed', active ? 'true' : 'false');
+        other.classList.toggle('bg-teal', active);
+        other.classList.toggle('text-cream', active);
+        other.classList.toggle('border-teal', active);
+        other.classList.toggle('bg-white', !active);
+        other.classList.toggle('text-teal', !active);
+        other.classList.toggle('border-teal/20', !active);
+      });
+      paintCount();
+    });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  var faqButtons = $$('[id^="faq-btn-"]');
+  faqButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var isOpen = button.getAttribute('aria-expanded') === 'true';
+      faqButtons.forEach(function (other) {
+        if (other === button) { return; }
+        other.setAttribute('aria-expanded', 'false');
+        var otherPanel = document.getElementById(other.getAttribute('aria-controls'));
+        if (otherPanel) { otherPanel.setAttribute('data-open', 'false'); }
+      });
+      var panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      if (panel) { panel.setAttribute('data-open', isOpen ? 'false' : 'true'); }
+    });
+  });
+
+  /* ---------- Contact method keeps the handle field honest ---------- */
+  function setLabelText(labelEl, text) {
+    if (!labelEl) { return; }
+    if (labelEl.firstChild && labelEl.firstChild.nodeType === 3) { labelEl.firstChild.nodeValue = text; }
+    else { labelEl.textContent = text; }
+  }
+
+  function bindContactMethod(methodId, labelId, hintId, handleId) {
+    var method = document.getElementById(methodId);
+    var label = document.getElementById(labelId);
+    var hint = document.getElementById(hintId);
+    var handle = document.getElementById(handleId);
+    if (!method || !label || !hint || !handle) { return function () {}; }
+    var sync = function () {
+      var choice = method.value;
+      if (choice === 'Email') {
+        setLabelText(label, t('label_email'));
+        hint.textContent = t('hint_email');
+        handle.placeholder = t('ph_email');
+      } else if (choice) {
+        var names = { 'WhatsApp': t('m_whatsapp'), 'Telegram': t('m_telegram') };
+        setLabelText(label, t('label_number', { m: names[choice] || choice }));
+        hint.textContent = t('hint_number');
+        handle.placeholder = t('ph_number');
+      } else {
+        setLabelText(label, t('label_handle'));
+        hint.textContent = t('hint_handle');
+        handle.placeholder = t('ph_handle');
+      }
+    };
+    method.addEventListener('change', sync);
+    return sync;
+  }
+
+  var syncStudentHandle = bindContactMethod('s-method', 's-handle-label', 's-handle-hint', 's-handle');
+  var syncTutorHandle = bindContactMethod('t-method', 't-handle-label', 't-handle-hint', 't-handle');
+
+  function refreshDynamic() {
+    paintCount();
+    syncStudentHandle();
+    syncTutorHandle();
+    var status = $('#student-status');
+    if (status && status.getAttribute('data-i18n-status') === 'check') {
+      status.textContent = t('err_check');
+    }
+  }
+
+  /* ---------- Validation helpers ---------- */
+  function valueOf(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function checkedValues(name) {
+    return $$('input[name="' + name + '"]:checked').map(function (input) { return input.value; });
+  }
+
+  function setError(el, errorEl, message) {
+    if (message) {
+      el.setAttribute('aria-invalid', 'true');
+      errorEl.textContent = message;
+      errorEl.setAttribute('data-show', 'true');
+    } else {
+      el.removeAttribute('aria-invalid');
+      errorEl.textContent = '';
+      errorEl.setAttribute('data-show', 'false');
+    }
+  }
+
+  function textRule(id, minLength, emptyMessage, shortMessage) {
+    return function () {
+      var value = valueOf(id);
+      if (!value) { return emptyMessage; }
+      if (value.length < minLength) { return shortMessage; }
+      return '';
+    };
+  }
+
+  function selectRule(id, message) {
+    return function () { return valueOf(id) ? '' : message; };
+  }
+
+  function groupRule(name, message) {
+    return function () { return checkedValues(name).length ? '' : message; };
+  }
+
+  function handleRule(methodId, handleId) {
+    return function () {
+      var method = valueOf(methodId);
+      var handle = valueOf(handleId);
+      if (!handle) { return t('err_handle'); }
+      if (method === 'Email') {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(handle) ? '' : t('err_email_bad');
+      }
+      return handle.replace(/[^0-9]/g, '').length >= 7 ? '' : t('err_phone_bad');
+    };
+  }
+
+  function field(id, errorId, check, focusSelector) {
+    var el = document.getElementById(id);
+    return {
+      el: el,
+      focus: focusSelector ? $(focusSelector) : el,
+      error: document.getElementById(errorId),
+      check: check
+    };
+  }
+
+  /* ---------- Form wiring ---------- */
+  function collect(form) {
+    var payload = {};
+    new FormData(form).forEach(function (value, key) {
+      if (payload[key] === undefined) { payload[key] = value; }
+      else if (Array.isArray(payload[key])) { payload[key].push(value); }
+      else { payload[key] = [payload[key], value]; }
+    });
+    payload.form = form.id === 'student-form' ? 'student' : 'tutor';
+    payload.submitted_at = new Date().toISOString();
+    return payload;
+  }
+
+  function clearErrors(form) {
+    $$('.form-field', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    $$('.field-error', form).forEach(function (el) {
+      el.setAttribute('data-show', 'false');
+      el.textContent = '';
+    });
+  }
+
+  function wireForm(config) {
+    var form = config.form;
+    var statusEl = config.status;
+    var successEl = config.success;
+    var successBody = config.successBody;
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var submitLabel = submitBtn.querySelector('.submit-label');
+    var idleLabel = submitLabel.textContent;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var firstInvalid = null;
+
+      config.fields.forEach(function (item) {
+        var message = item.check();
+        setError(item.el, item.error, message);
+        if (message && !firstInvalid) { firstInvalid = item; }
+      });
+
+      if (firstInvalid) {
+        statusEl.setAttribute('data-i18n-status', 'check');
+        statusEl.textContent = t('err_check');
+        if (firstInvalid.focus && firstInvalid.focus.focus) {
+          firstInvalid.focus.focus();
+          if (firstInvalid.focus.scrollIntoView) {
+            firstInvalid.focus.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+        }
+        return;
+      }
+
+      statusEl.removeAttribute('data-i18n-status');
+      statusEl.textContent = '';
+      submitBtn.disabled = true;
+      submitLabel.textContent = t('sending');
+
+      var payload = collect(form);
+
+      var succeed = function () {
+        form.classList.add('hidden');
+        successBody.textContent = config.confirm(payload);
+        successEl.classList.remove('hidden');
+        successEl.focus();
+        submitBtn.disabled = false;
+        submitLabel.textContent = idleLabel;
+        form.reset();
+        clearErrors(form);
+        config.afterReset();
+      };
+
+      var fail = function () {
+        submitBtn.disabled = false;
+        submitLabel.textContent = idleLabel;
+        statusEl.textContent = t('send_fail');
+      };
+
+      if (!ENDPOINT) {
+        window.setTimeout(succeed, 900);
+        return;
+      }
+
+      postApplication(payload).then(succeed).catch(fail);
+    });
+
+    config.again.addEventListener('click', function () {
+      successEl.classList.add('hidden');
+      form.classList.remove('hidden');
+      var firstField = form.querySelector('input, select, textarea');
+      if (firstField) { firstField.focus(); }
+    });
+  }
+
+  var studentForm = $('#student-form');
+  wireForm({
+    form: studentForm,
+    status: $('#student-status'),
+    success: $('#student-success'),
+    successBody: $('#student-success-body'),
+    again: $('#student-again'),
+    afterReset: function () { syncStudentHandle(); },
+    confirm: function (payload) {
+      var names = { 'Mathematics': t('s_math'), 'English': t('s_english'), 'Coding and web development basics': t('s_code') };
+      var subjects = [].concat(payload.subjects || []).map(function (s) { return names[s] || s; }).join(', ');
+      var methods = { 'WhatsApp': t('m_whatsapp'), 'Telegram': t('m_telegram'), 'Email': t('m_email') };
+      return t('confirm_student', { name: payload.name, subjects: subjects, method: methods[payload.contact_method] || payload.contact_method, handle: payload.contact_handle });
+    },
+    fields: [
+      field('s-name', 's-name-error', textRule('s-name', 2, t('err_name'), t('err_name_short'))),
+      field('s-age', 's-age-error', selectRule('s-age', t('err_age'))),
+      field('s-level', 's-level-error', selectRule('s-level', t('err_level'))),
+      field('s-city', 's-city-error', textRule('s-city', 2, t('err_city'), t('err_city_short'))),
+      field('s-subjects-group', 's-subjects-error', groupRule('subjects', t('err_subjects')), 'input[name="subjects"]'),
+      field('s-teacher-group', 's-teacher-error', groupRule('teacher_preference', t('err_teacher')), 'input[name="teacher_preference"]'),
+      field('s-internet-group', 's-internet-error', groupRule('internet', t('err_internet')), 'input[name="internet"]'),
+      field('s-platform-group', 's-platform-error', groupRule('lesson_platform', t('err_platform')), 'input[name="lesson_platform"]'),
+      field('s-method', 's-method-error', selectRule('s-method', t('err_method'))),
+      field('s-handle', 's-handle-error', handleRule('s-method', 's-handle')),
+      field('s-goals', 's-goals-error', textRule('s-goals', 10, t('err_goals'), t('err_goals_short')))
+    ]
+  });
+
+  var tutorForm = $('#tutor-form');
+  wireForm({
+    form: tutorForm,
+    status: $('#tutor-status'),
+    success: $('#tutor-success'),
+    successBody: $('#tutor-success-body'),
+    again: $('#tutor-again'),
+    afterReset: function () { syncTutorHandle(); },
+    confirm: function (payload) {
+      var names = { 'Mathematics': t('s_math'), 'English': t('s_english'), 'Coding and web development basics': t('s_code') };
+      var subjects = [].concat(payload.teach_subjects || []).map(function (s) { return names[s] || s; }).join(', ');
+      var methods = { 'WhatsApp': t('m_whatsapp'), 'Telegram': t('m_telegram'), 'Email': t('m_email') };
+      return t('confirm_tutor', { name: payload.name, subjects: subjects, method: methods[payload.contact_method] || payload.contact_method, handle: payload.contact_handle });
+    },
+    fields: [
+      field('t-name', 't-name-error', textRule('t-name', 2, t('err_tname'), t('err_tname_short'))),
+      field('t-country', 't-country-error', textRule('t-country', 2, t('err_country'), t('err_country_short'))),
+      field('t-subjects-group', 't-subjects-error', groupRule('teach_subjects', t('err_subjects')), 'input[name="teach_subjects"]'),
+      field('t-languages-group', 't-languages-error', groupRule('languages', t('err_tlangs')), 'input[name="languages"]'),
+      field('t-hours', 't-hours-error', function () {
+        var hours = valueOf('t-hours');
+        if (!hours) { return t('err_hours_empty'); }
+        var number = Number(hours);
+        if (isNaN(number) || number < 1) { return t('err_hours_range'); }
+        if (number > 40) { return t('err_hours_big'); }
+        return '';
+      }),
+      field('t-method', 't-method-error', selectRule('t-method', t('err_method'))),
+      field('t-handle', 't-handle-error', handleRule('t-method', 't-handle')),
+      field('t-bio', 't-bio-error', textRule('t-bio', 20, t('err_bio'), t('err_bio_short')))
+    ]
+  });
+
+  /* ---------- Footer year ---------- */
+  var yearEl = $('#year');
+  if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
+
+  /* ---------- Boot ---------- */
+  applyLang(lang, false);
+  paintCount();
+  paintThemeButtons();
+})();
+</script>
+  </body>
+</html>
