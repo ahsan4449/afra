@@ -1,6 +1,6 @@
 # AFRA
 
-AFRA (Afghan Female Remote Academy) is a free, online academy that connects Afghan girls with volunteer tutors around the world for one-to-one and small-group lessons in Mathematics, English, and coding and web development basics. This repository holds the whole public website: afra-academy.org is served from here through GitHub Pages.
+AFRA (Afghan Female Remote Academy) is a free, online academy that connects Afghan girls with volunteer tutors around the world for one-to-one and small-group lessons in Mathematics, English, and coding and web development basics. This repository holds the whole public website, published with GitHub Pages at https://ahsan4449.github.io/afra/
 
 ## What is in here
 
