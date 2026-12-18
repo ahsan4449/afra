@@ -30,17 +30,19 @@ The address the forms post to is the `ENDPOINT` value near the top of the script
 
 ### Adding someone to the notification emails
 
-Open the Apps Script project called **AFRA form endpoint** at script.google.com, find the line near the top that reads
+Open the Apps Script project called **AFRA form endpoint** at script.google.com. Near the top of the file is the line that decides who gets the notification emails:
 
 ```
-var NOTIFY = ['ahsanmohd4449@gmail.com'];
+var NOTIFY = ['someone@example.com'];
 ```
 
-and add the new address inside the brackets, separated by a comma:
+The addresses between the brackets are the recipients. To add someone, put their address in that list after a comma:
 
 ```
-var NOTIFY = ['ahsanmohd4449@gmail.com', 'anna@example.com', 'maria@example.com'];
+var NOTIFY = ['someone@example.com', 'someone-else@example.com'];
 ```
+
+The real addresses live only in that line inside the script, never in this repository.
 
 Save the file. The next submission emails everyone on the list. No other change is needed.
 
