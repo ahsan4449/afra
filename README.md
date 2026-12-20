@@ -2,10 +2,12 @@
 
 AFRA (Afghan Female Remote Academy) is a free, online academy that connects Afghan girls with volunteer tutors around the world for one-to-one and small-group lessons in Mathematics, English, and coding and web development basics. This repository holds the whole public website, published with GitHub Pages at https://ahsan4449.github.io/afra/
 
+The site reads in four languages: English, Dari, Pashto and Russian, switched from the language control in the header.
+
 ## What is in here
 
-- `index.html` is the entire site. Layout, colours, both forms, the language switch and the dark mode switch all live in this one file.
-- There is no build step and nothing to install. Tailwind CSS loads from a CDN inside the page, so opening `index.html` in any browser shows the real site.
+- `index.html` is the entire site. Layout, colours, both forms, the roles section, the language switch and the dark mode switch all live in this one file.
+- There is no build step and nothing to install. The CSS is compiled into the page itself, so it opens straight away with no third-party stylesheet to fetch, and opening `index.html` in any browser shows the real site.
 - The AFRA logo is drawn inline as SVG, so it stays sharp at any size.
 
 ## Editing the words
@@ -14,10 +16,18 @@ Open `index.html` in any text editor and search for the sentence you want to cha
 
 Two things are worth knowing:
 
-- Every piece of text carries a `data-i18n` name, for example `data-i18n="mission"`. That name is how the other two languages find it.
-- The Dari and Pashto versions sit in the same file, in the `STR` tables: `en`, `fa` (Dari) and `ps` (Pashto). Each entry is one line, `"mission": "..."`. To change a translation, edit the matching key in `fa` and `ps`. If you add new text, add its key to all three tables, or it will stay in English when a visitor switches language.
+- Every piece of text carries a `data-i18n` name, for example `data-i18n="mission"`. That name is how the other languages find it.
+- The translations sit in the same file, in the `window.AFRA_I18N` object near the top of the script: `fa` (Dari), `ps` (Pashto) and `ru` (Russian). Each entry is one line, `"mission": "..."`. To change a translation, edit the matching key in the language you want. If you add new text, add its key to all four languages, or it stays in English when a visitor switches.
 
-The page title and the description search engines read are in the `META` table, also in three languages.
+The messages the forms show while you fill them in and after you send them are separate: they live in the `STR` table further down, with one block per language.
+
+The page title and the description search engines read are in the `META` table, also in four languages.
+
+## The roles section
+
+Between the founders and the join form there is a roles section: one row per volunteer role, with the description hidden until the row is opened. Each row is a pair of keys, `role-<name>` for the title and `role-<name>-desc` for the description, in all four languages.
+
+To add a role, copy one row in the section, give it the next number in its `id` (`role-btn-10`, `role-panel-10`), and add its two keys to `fa`, `ps` and `ru` in `AFRA_I18N`. Nothing else needs changing; the accordion picks up any row whose id starts with `role-btn-`.
 
 ## The two forms
 
@@ -58,4 +68,4 @@ If you upload a file rather than editing in the browser, use **Add file > Upload
 
 ## Who this is for
 
-The site is written for students, for volunteer tutors and for partners. Every message sent through it reaches a person. If something here is unclear, ask Ahsan, who looks after the website.
+The site is written for students, for volunteer tutors, for people who want to take one of the other roles, and for partners. Every message sent through it reaches a person. If something here is unclear, ask Ahsan, who looks after the website.
